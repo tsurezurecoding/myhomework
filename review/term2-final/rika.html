@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>中1理科 期末テスト復習マスター（濃度・溶解度・火山地震）</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --blue: #2563eb;
+    --blue-light: #eff6ff;
+    --blue-dark: #1d4ed8;
+    --orange: #f97316;
+    --orange-light: #fff7ed;
+    --emerald: #10b981;
+    --emerald-light: #ecfdf5;
+    --red: #ef4444;
+    --red-light: #fef2f2;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+
+  /* ヘッダー */
+  header {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #3b82f6 100%);
+    color: #fff;
+    padding: 18px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  }
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .brand p {
+    font-size: 0.82rem;
+    opacity: 0.92;
+  }
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .score-badge {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .voice-btn {
+    background: #fff;
+    color: var(--blue);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s, background 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .voice-btn:hover { transform: translateY(-1px); }
+  .voice-btn.active {
+    background: var(--orange);
+    color: #fff;
+  }
+
+  /* タブナビゲーション */
+  .tabs-wrap {
+    max-width: 980px;
+    margin: 18px auto 0;
+    padding: 0 12px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    background: #e2e8f0;
+    padding: 6px;
+    border-radius: var(--radius);
+  }
+  @media (max-width: 680px) {
+    .tabs { grid-template-columns: repeat(2, 1fr); }
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    padding: 11px 8px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.6); }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--blue);
+    box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+  }
+
+  /* メインコンテンツ */
+  main {
+    max-width: 980px;
+    margin: 18px auto 0;
+    padding: 0 12px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* カード共通 */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+  .pill-blue { background: var(--blue-light); color: var(--blue); }
+  .pill-orange { background: var(--orange-light); color: var(--orange); }
+  .pill-emerald { background: var(--emerald-light); color: var(--emerald); }
+  .pill-red { background: var(--red-light); color: var(--red); }
+
+  /* ほめボックス */
+  .praise-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 2px solid #6ee7b7;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .praise-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .praise-box h3 { font-size: 0.98rem; color: #065f46; margin-bottom: 2px; }
+  .praise-box p { font-size: 0.86rem; color: #047857; }
+
+  /* 分数表示 */
+  .math-line {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    vertical-align: middle;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 4px;
+    line-height: 1.15;
+  }
+  .frac .num {
+    padding: 0 6px 3px;
+    border-bottom: 2px solid currentColor;
+    text-align: center;
+  }
+  .frac .den {
+    padding: 3px 6px 0;
+    text-align: center;
+  }
+
+  /* 動画風プレイヤー */
+  .player-stage {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .scene-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .scene-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--blue-dark);
+  }
+  .scene-body {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  @media (max-width: 720px) {
+    .scene-body { grid-template-columns: 1fr; }
+  }
+  .scene-visual {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .scene-text {
+    font-size: 0.94rem;
+  }
+  .scene-text p { margin-bottom: 10px; }
+  .miss-box {
+    background: var(--red-light);
+    border-left: 4px solid var(--red);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+  }
+  .good-box {
+    background: var(--emerald-light);
+    border-left: 4px solid var(--emerald);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+  .rule-box {
+    background: var(--orange-light);
+    border: 2px solid #fdba74;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    color: #9a3412;
+    font-size: 0.9rem;
+  }
+
+  /* プレイヤーコントロール */
+  .player-controls {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--orange));
+    width: 20%;
+    transition: width 0.3s ease;
+  }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: var(--blue-dark); }
+  .btn-orange { background: var(--orange); color: #fff; }
+  .btn-orange:hover { background: #ea580c; }
+  .btn-emerald { background: var(--emerald); color: #fff; }
+  .btn-emerald:hover { background: #059669; }
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border: 1.5px solid #cbd5e1;
+  }
+  .btn-outline:hover { background: #f8fafc; border-color: var(--blue); color: var(--blue); }
+
+  .scene-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .scene-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .scene-dot.active {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+  }
+
+  /* テープ図・方程式ステップ */
+  .tape-wrap {
+    width: 100%;
+    max-width: 360px;
+    margin: 8px auto;
+  }
+  .tape-bar {
+    display: flex;
+    height: 46px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #334155;
+    font-weight: 800;
+    font-size: 0.8rem;
+  }
+  .tape-water {
+    flex: 4;
+    display: flex;
+  }
+  .tape-block {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1.5px dashed rgba(255,255,255,0.8);
+  }
+  .tape-block.w { background: #38bdf8; color: #0c4a6e; }
+  .tape-block.s { background: #fb923c; color: #7c2d12; border-right: none; }
+
+  .eq-step {
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    background: #f1f5f9;
+    border: 1.5px solid transparent;
+    transition: all 0.3s;
+    text-align: left;
+  }
+  .eq-step.highlight {
+    background: #eff6ff;
+    border-color: var(--blue);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+    transform: scale(1.02);
+  }
+
+  /* ビーカーシミュレーター */
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  @media (max-width: 680px) {
+    .sim-grid { grid-template-columns: 1fr; }
+  }
+  .slider-group { margin-bottom: 14px; }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--blue);
+    height: 8px;
+    cursor: pointer;
+  }
+  .sim-result-box {
+    background: var(--blue-light);
+    border: 2px solid #93c5fd;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .sim-big-pct {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--blue-dark);
+  }
+
+  /* タブ2：溶解度 */
+  .sol-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .sol-grid { grid-template-columns: 1fr; }
+  }
+  .beaker-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .beaker-mini {
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+  .beaker-mini h4 { font-size: 0.82rem; margin-bottom: 4px; }
+
+  /* タブ3：フラッシュカード */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .filter-btn.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+  .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+  }
+  .fc-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .fc-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15,23,42,0.08);
+    border-color: #93c5fd;
+  }
+  .fc-card.mastered {
+    border-color: var(--emerald);
+    background: #f0fdf4;
+  }
+  .fc-q { font-weight: 800; font-size: 0.96rem; margin-top: 8px; }
+  .fc-a-wrap {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1.5px dashed #cbd5e1;
+    display: none;
+  }
+  .fc-card.flipped .fc-a-wrap { display: block; animation: fadeIn 0.2s ease; }
+  .fc-ans {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--blue-dark);
+    margin-bottom: 4px;
+  }
+  .fc-tip { font-size: 0.82rem; color: var(--muted); }
+  .fc-footer {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .check-btn {
+    border: 1.5px solid var(--emerald);
+    background: #fff;
+    color: var(--emerald);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-weight: 700;
+    font-size: 0.76rem;
+    cursor: pointer;
+  }
+  .check-btn.done {
+    background: var(--emerald);
+    color: #fff;
+  }
+
+  /* タブ4：チャレンジ問題 */
+  .quiz-item {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .quiz-item.correct { border-color: var(--emerald); background: #f0fdf4; }
+  .quiz-item.wrong { border-color: var(--red); background: #fef2f2; }
+  .quiz-q { font-weight: 800; font-size: 0.98rem; margin-bottom: 10px; }
+  .quiz-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .quiz-input {
+    width: 110px;
+    padding: 8px 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    text-align: right;
+  }
+  .quiz-input:focus { outline: none; border-color: var(--blue); }
+  .quiz-feedback {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+
+  /* 紙吹雪キャンバス */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .celebrate-banner {
+    display: none;
+    background: linear-gradient(135deg, #f97316, #f59e0b);
+    color: #fff;
+    text-align: center;
+    padding: 18px;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.35);
+  }
+  .celebrate-banner.show { display: block; animation: fadeIn 0.3s ease; }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>🧪 中1理科 期末テスト復習マスター</h1>
+      <p>わからないところをスッキリ解決！復習マスター</p>
+    </div>
+    <div class="header-controls">
+      <span class="score-badge">中1理科 2学期期末 復習</span>
+      <button id="voiceToggleBtn" class="voice-btn active" type="button" aria-pressed="true">
+        🔊 音声読み上げ: ON
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="tab1">🧪 濃度マスター<br><small>（最重点）</small></button>
+    <button class="tab-btn" data-tab="tab2">📈 溶解度・再結晶<br><small>（大問5）</small></button>
+    <button class="tab-btn" data-tab="tab3">🌋 火山・地震・用語<br><small>（カード復習）</small></button>
+    <button class="tab-btn" data-tab="tab4">🎯 濃度チャレンジ<br><small>（類題5問）</small></button>
+  </nav>
+</div>
+
+<main>
+  <!-- ==================== タブ1：濃度マスター ==================== -->
+  <section id="tab1" class="tab-panel active">
+    <div class="praise-box">
+      <div class="praise-icon">🌟</div>
+      <div>
+        <h3>まずは自信を持とう！大問4の(3)と(4)はバッチリ正解できてる！</h3>
+        <p>(3)「12%の200g → <b>24g</b>」も、(4)「10%で塩20g → 全体<b>200g</b>」も自力で解けています！あと少し「分母のルール」をつかめば、濃度は満点がねらえます！</p>
+      </div>
+    </div>
+
+    <!-- 動画風アニメーション解説プレイヤー -->
+    <div class="card">
+      <div class="card-title">
+        🎬 動画風ステップ解説プレイヤー
+        <span class="pill pill-orange">全5シーン</span>
+      </div>
+
+      <div class="player-stage">
+        <div>
+          <div class="scene-header">
+            <div id="sceneTitle" class="scene-title">シーン1</div>
+            <span id="sceneBadge" class="pill pill-blue">1 / 5</span>
+          </div>
+          <div id="sceneBody" class="scene-body"></div>
+        </div>
+
+        <div class="player-controls">
+          <div class="progress-track">
+            <div id="playerProgress" class="progress-fill"></div>
+          </div>
+          <div class="ctrl-row">
+            <div class="btn-group">
+              <button id="prevSceneBtn" class="btn btn-outline" type="button">⏮ 前へ</button>
+              <button id="playPauseBtn" class="btn btn-primary" type="button">▶ 自動再生</button>
+              <button id="nextSceneBtn" class="btn btn-outline" type="button">次へ ⏭</button>
+            </div>
+            <div class="scene-dots" id="sceneDots"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ビーカー実験シミュレーター -->
+    <div class="card">
+      <div class="card-title">
+        ⚗️ 触ってわかる！濃度ビーカーシミュレーター
+        <span class="pill pill-emerald">リアルタイム実験</span>
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">
+        スライダーを動かして「水（溶媒）」と「とかす量（溶質）」を変えると、ビーカーと濃度(%)がどう変わるか確かめよう！
+      </p>
+
+      <div class="btn-group" style="margin-bottom:16px;">
+        <button class="btn btn-outline preset-btn" data-w="40" data-s="10">🧪 テスト(1)を再現</button>
+        <button class="btn btn-outline preset-btn" data-w="45" data-s="5">🍬 テスト(2)を再現</button>
+        <button class="btn btn-orange preset-btn" data-w="60" data-s="15">👑 テスト(5)の正解を再現</button>
+      </div>
+
+      <div class="sim-grid">
+        <div style="text-align:center;">
+          <svg id="simBeakerSvg" viewBox="0 0 220 220" width="220" height="220" style="max-width:100%;">
+            <!-- ビーカー背景 -->
+            <rect x="42" y="30" width="136" height="165" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="4"/>
+            <!-- 液体 -->
+            <rect id="simLiquid" x="45" y="100" width="130" height="92" rx="4" fill="#bae6fd"/>
+            <!-- 溶質の粒グループ -->
+            <g id="simParticles"></g>
+            <!-- 目盛り線 -->
+            <line x1="42" y1="70" x2="60" y2="70" stroke="#64748b" stroke-width="2"/>
+            <line x1="42" y1="110" x2="60" y2="110" stroke="#64748b" stroke-width="2"/>
+            <line x1="42" y1="150" x2="60" y2="150" stroke="#64748b" stroke-width="2"/>
+            <!-- ビーカーの注ぎ口 -->
+            <path d="M34 30 L42 30 L42 195 L178 195 L178 30 L186 30" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+            <text id="simBeakerLabel" x="110" y="214" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">溶液 50g</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>💧 水の量（溶媒）</span>
+              <span style="color:var(--blue);"><span id="simWaterVal">45</span> g</span>
+            </div>
+            <input id="simWater" type="range" min="10" max="200" step="5" value="45">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>🧂 とかす量（溶質）</span>
+              <span style="color:var(--orange);"><span id="simSoluteVal">5</span> g</span>
+            </div>
+            <input id="simSolute" type="range" min="0" max="100" step="1" value="5">
+          </div>
+
+          <div class="sim-result-box">
+            <div style="font-size:0.86rem; font-weight:700; margin-bottom:6px;">
+              📦 溶液の質量（ぜんぶ）＝ <span id="simWaterDisp">45</span>g ＋ <span id="simSoluteDisp">5</span>g ＝ <b style="color:var(--blue-dark); font-size:1.05rem;"><span id="simTotalDisp">50</span>g</b>
+            </div>
+            <div class="math-line" style="margin: 8px 0;">
+              <span>濃度 ＝</span>
+              <span class="frac">
+                <span class="num" style="color:var(--orange);" id="simNumDisp">5</span>
+                <span class="den" style="color:var(--blue-dark);" id="simDenDisp">50</span>
+              </span>
+              <span>× 100 ＝</span>
+              <span class="sim-big-pct"><span id="simPctDisp">10.0</span>%</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted);">
+              ※ どんなに溶かしても、濃度は絶対に100%を超えないよ！
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== タブ2：溶解度・再結晶 ==================== -->
+  <section id="tab2" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        📈 動かせる！溶解度曲線と再結晶シミュレーター（大問5）
+        <span class="pill pill-blue">60℃ → 20℃</span>
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">
+        「60℃の水100gに、3つの物質をそれぞれ<b>50gずつ</b>入れて冷やす」実験を再現！温度スライダーを下げて、いつ結晶が出てくるか観察しよう。
+      </p>
+
+      <div class="slider-group" style="background:#f8fafc; padding:12px 16px; border-radius:12px; border:1px solid var(--border);">
+        <div class="slider-label">
+          <span>🌡️ 水の温度を下げてみよう</span>
+          <span style="color:var(--red); font-size:1.1rem;"><span id="tempVal">60</span> ℃</span>
+        </div>
+        <input id="tempSlider" type="range" min="20" max="60" step="1" value="60">
+        <div class="btn-group" style="margin-top:8px;">
+          <button class="btn btn-outline temp-preset" data-t="60">60℃（スタート）</button>
+          <button class="btn btn-outline temp-preset" data-t="57">57℃（ミョウバン出現！）</button>
+          <button class="btn btn-outline temp-preset" data-t="40">40℃（大問5(2)）</button>
+          <button class="btn btn-orange temp-preset" data-t="20">20℃（大問5(4)④）</button>
+        </div>
+      </div>
+
+      <div class="sol-grid" style="margin-top:16px;">
+        <!-- 溶解度グラフSVG -->
+        <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px;">
+          <svg id="solGraph" viewBox="0 0 420 310" width="100%" style="display:block;">
+            <!-- グリッド -->
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="55" y1="30" x2="395" y2="30"/>
+              <line x1="55" y1="70" x2="395" y2="70"/>
+              <line x1="55" y1="110" x2="395" y2="110"/>
+              <line x1="55" y1="150" x2="395" y2="150"/>
+              <line x1="55" y1="190" x2="395" y2="190"/>
+              <line x1="55" y1="230" x2="395" y2="230"/>
+              <line x1="168" y1="30" x2="168" y2="270"/>
+              <line x1="281" y1="30" x2="281" y2="270"/>
+              <line x1="395" y1="30" x2="395" y2="270"/>
+            </g>
+            <!-- 軸 -->
+            <line x1="55" y1="270" x2="395" y2="270" stroke="#334155" stroke-width="2"/>
+            <line x1="55" y1="30" x2="55" y2="270" stroke="#334155" stroke-width="2"/>
+            <!-- Y軸ラベル -->
+            <g font-size="11" fill="#475569" text-anchor="end">
+              <text x="48" y="34">120</text>
+              <text x="48" y="74">100</text>
+              <text x="48" y="114">80</text>
+              <text x="48" y="154">60</text>
+              <text x="48" y="194">40</text>
+              <text x="48" y="234">20</text>
+              <text x="48" y="274">0</text>
+            </g>
+            <text x="14" y="150" font-size="11" font-weight="bold" fill="#334155" transform="rotate(-90 14 150)" text-anchor="middle">水100gにとける量 [g]</text>
+            <!-- X軸ラベル -->
+            <g font-size="11" fill="#475569" text-anchor="middle">
+              <text x="55" y="286">0</text>
+              <text x="168" y="286">20</text>
+              <text x="281" y="286">40</text>
+              <text x="395" y="286">60</text>
+              <text x="225" y="304" font-weight="bold" fill="#334155">水の温度 [℃]</text>
+            </g>
+
+            <!-- 57.4gの点線（ひっかけ注意） -->
+            <line x1="55" y1="155.2" x2="395" y2="155.2" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <text x="392" y="151" font-size="10" fill="#64748b" text-anchor="end">60℃ミョウバン限界 57.4g</text>
+
+            <!-- 50gの基準線（最初にとかした量） -->
+            <line x1="55" y1="170" x2="395" y2="170" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6,3"/>
+            <text x="62" y="165" font-size="11" font-weight="bold" fill="#ea580c">★ 最初にとかした量 50.0g</text>
+
+            <!-- 曲線3本 -->
+            <!-- 硝酸カリウム: (0,13.3)->(20,31.6)->(40,63.9)->(60,109.2) -->
+            <path d="M55 243.4 Q168 206.8 281 142.2 T395 51.6" fill="none" stroke="#2563eb" stroke-width="3"/>
+            <text x="325" y="55" font-size="11" font-weight="bold" fill="#2563eb">硝酸カリウム</text>
+
+            <!-- 塩化ナトリウム: (0,35.7)->(20,37.8)->(40,38.4)->(60,39.0) -->
+            <path d="M55 198.6 L168 194.4 L281 193.2 L395 192.0" fill="none" stroke="#10b981" stroke-width="3"/>
+            <text x="115" y="188" font-size="11" font-weight="bold" fill="#059669">塩化ナトリウム</text>
+
+            <!-- ミョウバン: (0,5.5)->(20,11.4)->(40,23.8)->(60,57.4) -->
+            <path d="M55 259 Q168 247.2 281 222.4 T395 155.2" fill="none" stroke="#a855f7" stroke-width="3"/>
+            <text x="275" y="242" font-size="11" font-weight="bold" fill="#9333ea">ミョウバン</text>
+
+            <!-- 現在温度の縦線 -->
+            <line id="tempLine" x1="395" y1="30" x2="395" y2="270" stroke="#ef4444" stroke-width="2"/>
+            <!-- 交点ドット -->
+            <circle id="dotKNO3" cx="395" cy="51.6" r="5" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+            <circle id="dotNaCl" cx="395" cy="192.0" r="5" fill="#10b981" stroke="#fff" stroke-width="2"/>
+            <circle id="dotAlum" cx="395" cy="155.2" r="5" fill="#a855f7" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <!-- 3つのビーカー＆ポイント解説 -->
+        <div>
+          <div class="beaker-mini-grid">
+            <div class="beaker-mini">
+              <h4 style="color:#2563eb;">硝酸カリウム</h4>
+              <div style="font-size:0.75rem; color:var(--muted);">限界: <b id="limKNO3">109.2</b>g</div>
+              <div id="statusKNO3" style="margin-top:6px; font-weight:800; color:var(--emerald);">全部とけた！</div>
+            </div>
+            <div class="beaker-mini">
+              <h4 style="color:#059669;">塩化ナトリウム</h4>
+              <div style="font-size:0.75rem; color:var(--muted);">限界: <b id="limNaCl">39.0</b>g</div>
+              <div id="statusNaCl" style="margin-top:6px; font-weight:800; color:var(--red);">11.0g とけ残り</div>
+            </div>
+            <div class="beaker-mini">
+              <h4 style="color:#9333ea;">ミョウバン</h4>
+              <div style="font-size:0.75rem; color:var(--muted);">限界: <b id="limAlum">57.4</b>g</div>
+              <div id="statusAlum" style="margin-top:6px; font-weight:800; color:var(--emerald);">全部とけた！</div>
+            </div>
+          </div>
+
+          <div class="miss-box" style="margin-top:14px;">
+            <b>⚠️ 大問5(4)④ 超重要！テストの落とし穴</b><br>
+            20℃のミョウバンの結晶は「57.4 − 11.4 ＝ 46.0g」じゃないよ！<br>
+            最初にとかしたのは <b>50.0gだけ</b> だから、<br>
+            <b style="color:var(--red); font-size:1rem;">50.0g − 11.4g ＝ 38.6g</b> が正解！
+          </div>
+
+          <div class="good-box">
+            <b>✅ 大問5のまとめチェック</b><br>
+            ・(2) 40℃で約64gとける（一番よくとける）→ <b>硝酸カリウム</b><br>
+            ・(3) 60℃で50g入れてとけ残る → <b>塩化ナトリウム</b>（限界39g）<br>
+            ・(4)②③ 先に結晶が出るのは → <b>ミョウバン（約57℃：エ）</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== タブ3：火山・地震・用語チェック ==================== -->
+  <section id="tab3" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        🌋 弱点フラッシュカード（クリックで答えを表示）
+        <span id="fcProgressBadge" class="pill pill-emerald">0 / 12 覚えた！</span>
+      </div>
+      <div class="progress-track" style="margin-bottom:14px;">
+        <div id="fcProgressBar" class="progress-fill" style="width:0%; background:var(--emerald);"></div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-cat="all">すべて</button>
+        <button class="filter-btn" data-cat="chem">気体・ろ過・水溶液</button>
+        <button class="filter-btn" data-cat="quake">地震（プレート）</button>
+        <button class="filter-btn" data-cat="volcano">火山・鉱物・火成岩</button>
+      </div>
+
+      <div id="fcGrid" class="fc-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== タブ4：濃度チャレンジ問題 ==================== -->
+  <section id="tab4" class="tab-panel">
+    <div id="celebrateBanner" class="celebrate-banner">
+      🎉 全問正解おめでとう！！濃度の計算はもうバッチリだね！テストでも満点ねらえるよ！🎉
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        🎯 濃度チャレンジ問題（類題5問ドリル）
+        <span id="quizScoreBadge" class="pill pill-blue">0 / 5 正解</span>
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:16px;">
+        テストの大問4(1)(2)(5)と同じパターンの問題だよ。数字を入力して「答え合わせ」を押してみよう！
+      </p>
+
+      <div id="quizList"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ==================== 共通：音声読み上げ (MP3優先 + Web Speech APIフォールバック) ====================
+let voiceEnabled = true;
+const narrationAudio = new Audio();
+narrationAudio.preload = 'auto';
+let audioPlayToken = 0;
+const voiceBtn = document.getElementById('voiceToggleBtn');
+
+function stopSpeech() {
+  audioPlayToken++;
+  narrationAudio.pause();
+  narrationAudio.onended = null;
+  narrationAudio.onerror = null;
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+voiceBtn.addEventListener('click', () => {
+  voiceEnabled = !voiceEnabled;
+  voiceBtn.classList.toggle('active', voiceEnabled);
+  voiceBtn.setAttribute('aria-pressed', String(voiceEnabled));
+  voiceBtn.textContent = voiceEnabled ? '🔊 音声読み上げ: ON' : '🔇 音声読み上げ: OFF';
+  if (!voiceEnabled) {
+    stopSpeech();
+  }
+});
+
+function speakFallback(text, onEndCallback) {
+  if (!voiceEnabled || !('speechSynthesis' in window)) {
+    if (onEndCallback) onEndCallback();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const uttr = new SpeechSynthesisUtterance(text);
+  uttr.lang = 'ja-JP';
+  uttr.rate = 1.05;
+  uttr.onend = () => { if (onEndCallback) onEndCallback(); };
+  uttr.onerror = () => { if (onEndCallback) onEndCallback(); };
+  window.speechSynthesis.speak(uttr);
+}
+
+function speakScene(scene, onEndCallback) {
+  if (!voiceEnabled || !scene) {
+    if (onEndCallback) onEndCallback();
+    return;
+  }
+  stopSpeech();
+  const token = ++audioPlayToken;
+  if (scene.audio) {
+    try {
+      let finished = false;
+      const done = () => {
+        if (finished || token !== audioPlayToken) return;
+        finished = true;
+        if (onEndCallback) onEndCallback();
+      };
+      narrationAudio.src = scene.audio;
+      narrationAudio.onended = done;
+      narrationAudio.onerror = () => {
+        if (token === audioPlayToken) {
+          speakFallback(scene.speech, onEndCallback);
+        }
+      };
+      const p = narrationAudio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          if (token === audioPlayToken) {
+            speakFallback(scene.speech, onEndCallback);
+          }
+        });
+      }
+      return;
+    } catch (e) {
+      // Fall back to Web Speech API
+    }
+  }
+  speakFallback(scene.speech, onEndCallback);
+}
+
+// ==================== タブ切り替え ====================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    stopAutoPlay();
+  });
+});
+
+// ==================== タブ1：動画風アニメーション解説プレイヤー ====================
+const scenes = [
+  {
+    title: 'シーン1：3つの言葉と鉄則（大問3連動）',
+    audio: 'audio/rika/s0.mp3',
+    speech: 'シーン1。まずは3つの言葉を覚えよう。砂糖や食塩など、水にとけている物質を溶質。水のようにとかす液体を溶媒。そして、水と溶質を合わせた全体を溶液と言います。濃度の鉄則は2つ。濃度は絶対に100パーセントを超えないこと。そして、分母は水ではなく、必ず溶液ぜんぶにすることです。',
+    visual: `
+      <svg viewBox="0 0 280 185" width="260" style="max-width:100%;">
+        <rect x="20" y="30" width="60" height="45" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+        <text x="50" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#c2410c">溶質</text>
+        <text x="50" y="66" text-anchor="middle" font-size="10" fill="#9a3412">砂糖・食塩</text>
+        <text x="95" y="58" text-anchor="middle" font-size="20" font-weight="bold" fill="#475569">＋</text>
+        <rect x="110" y="30" width="60" height="45" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="140" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">溶媒</text>
+        <text x="140" y="66" text-anchor="middle" font-size="10" fill="#1e40af">水</text>
+        <text x="185" y="58" text-anchor="middle" font-size="20" font-weight="bold" fill="#475569">＝</text>
+        <rect x="200" y="20" width="68" height="65" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+        <text x="234" y="47" text-anchor="middle" font-size="13" font-weight="bold" fill="#047857">溶液</text>
+        <text x="234" y="65" text-anchor="middle" font-size="10" fill="#065f46">ぜんぶ！</text>
+        <rect x="20" y="105" width="248" height="65" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="144" y="128" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">質量パーセント濃度 [%] の公式</text>
+        <text x="144" y="154" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">溶質の質量 ÷ 溶液(ぜんぶ)の質量 × 100</text>
+      </svg>
+    `,
+    text: `
+      <p><b>大問3の漢字も一緒にチェック！</b><br>
+      ・<b style="color:var(--orange);">溶質</b>（ようしつ）：とけている物質（砂糖・食塩）<br>
+      ・<b style="color:var(--blue);">溶媒</b>（ようばい）：とかす液体（水）<br>
+      ・<b style="color:var(--emerald);">溶液</b>（ようえき）：とけた液ぜんぶ（＝<b>混合物</b>）</p>
+      <div class="rule-box">
+        🔥 濃度の2大鉄則！<br>
+        ① 濃度は絶対に <b>100%を超えない</b>！（500%や900%になったら計算ミス！）<br>
+        ② 分母は「水」じゃなくて <b>「溶液（ぜんぶ）」</b>！
+      </div>
+    `
+  },
+  {
+    title: 'シーン2：大問4(1) 食塩10gをとかした50gの食塩水',
+    audio: 'audio/rika/s1.mp3',
+    speech: 'シーン2。大問4のかっこ1。食塩10グラムをとかした、50グラムの食塩水の濃度を求めます。テストでは10かける50で500パーセントにしてしまいましたが、濃度は100パーセントを超えません。50グラムの食塩水の中に10グラムの食塩が入っているので、10わる50かける100で、答えは20パーセントになります。',
+    visual: `
+      <div style="width:100%;">
+        <div style="font-weight:800; font-size:0.9rem; margin-bottom:8px;">食塩水ぜんぶ 50g のうちの 10g</div>
+        <div class="tape-wrap">
+          <div class="tape-bar">
+            <div class="tape-block s" style="flex:1;">食塩 10g<br>(20%)</div>
+            <div class="tape-block w" style="flex:4;">水 40g (80%)</div>
+          </div>
+          <div style="font-size:0.82rem; font-weight:700; color:var(--muted); margin-top:4px;">▲ ぜんぶ合わせて 50g（100%） ▲</div>
+        </div>
+        <div class="math-line" style="margin-top:14px; justify-content:center;">
+          <span class="frac">
+            <span class="num" style="color:var(--orange);">10</span>
+            <span class="den" style="color:var(--blue);">50</span>
+          </span>
+          <span>× 100 ＝</span>
+          <span style="font-size:1.4rem; color:var(--emerald);">20 %</span>
+        </div>
+      </div>
+    `,
+    text: `
+      <div class="miss-box">
+        <b>❌ テストのミス：500%</b><br>
+        「10 × 50 ＝ 500」と掛け算をしてしまった！濃度は100%より大きくならないよ。
+      </div>
+      <div class="good-box">
+        <b>✅ 正しい解き方</b><br>
+        問題文に「50gの<b>食塩水</b>」と書いてあるから、50gがそのまま「溶液（ぜんぶ）」！<br>
+        あとは <b>10 ÷ 50 × 100 ＝ 20%</b> でOK！
+      </div>
+    `
+  },
+  {
+    title: 'シーン3：大問4(2) 水45gに砂糖5gをとかした砂糖水',
+    audio: 'audio/rika/s2.mp3',
+    speech: 'シーン3。大問4のかっこ2。水45グラムに砂糖5グラムをとかした砂糖水の濃度です。テストでは45わる5かける100で900パーセントにしてしまいました。割り算の向きが逆で、さらに水だけで割っています。まずは水45グラムと砂糖5グラムを足して、ぜんぶで50グラムを作りましょう。5わる50かける100で、答えは10パーセントです。',
+    visual: `
+      <div style="width:100%;">
+        <div style="font-weight:800; font-size:0.88rem; color:var(--blue-dark); margin-bottom:6px;">STEP 1：まず「ぜんぶ（溶液）」を作る！</div>
+        <div style="background:#eff6ff; padding:8px; border-radius:8px; font-weight:800; margin-bottom:12px;">
+          水 45g ＋ 砂糖 5g ＝ <span style="color:var(--blue); font-size:1.1rem;">50g（溶液）</span>
+        </div>
+        <div style="font-weight:800; font-size:0.88rem; color:var(--emerald); margin-bottom:6px;">STEP 2：公式にあてはめる！</div>
+        <div class="math-line" style="justify-content:center;">
+          <span class="frac">
+            <span class="num" style="color:var(--orange);">5</span>
+            <span class="den" style="color:var(--blue);">45 ＋ 5</span>
+          </span>
+          <span>× 100 ＝</span>
+          <span class="frac">
+            <span class="num" style="color:var(--orange);">5</span>
+            <span class="den" style="color:var(--blue);">50</span>
+          </span>
+          <span>× 100 ＝</span>
+          <span style="font-size:1.4rem; color:var(--emerald);">10 %</span>
+        </div>
+      </div>
+    `,
+    text: `
+      <div class="miss-box">
+        <b>❌ テストのミス：900%</b><br>
+        「45 ÷ 5 × 100 ＝ 900」と、大きい数（水）を小さい数（砂糖）で割ってしまった！
+      </div>
+      <div class="good-box">
+        <b>✅ 正しい解き方</b><br>
+        「水45g」は溶媒なので、そのまま分母にしてはダメ！<br>
+        必ず <b>水 ＋ 砂糖 ＝ 溶液（50g）</b> を作って、<b>砂糖(上) ÷ 溶液(下) × 100</b> で計算しよう！
+      </div>
+    `
+  },
+  {
+    title: 'シーン4：大問4(5) ラスボス！魔法のテープ図で解く',
+    audio: 'audio/rika/s3.mp3',
+    speech: 'シーン4。大問4のかっこ5。水60グラムに砂糖を何グラムとかすと20パーセントになるか。テストでは60わる0.2で300グラムにしてしまいましたが、水60グラムは全体ではなく、残りの80パーセント分です。テープ図で見ると、砂糖が20パーセントで1ブロック、水が80パーセントで4ブロック。4ブロックで60グラムだから、1ブロックは60わる4で15グラムになります。',
+    visual: `
+      <div style="width:100%;">
+        <div style="font-weight:800; font-size:0.88rem; margin-bottom:8px;">全体 100% ＝ 水 80%(4ブロック) ＋ 砂糖 20%(1ブロック)</div>
+        <div class="tape-wrap">
+          <div class="tape-bar">
+            <div class="tape-water">
+              <div class="tape-block w">20%</div>
+              <div class="tape-block w">20%</div>
+              <div class="tape-block w">20%</div>
+              <div class="tape-block w">20%</div>
+            </div>
+            <div class="tape-block s" style="flex:1;">砂糖<br>20%</div>
+          </div>
+          <div style="display:flex; margin-top:6px; font-size:0.82rem; font-weight:800;">
+            <div style="flex:4; color:var(--blue-dark);">◀── 水 4ブロック ＝ 60g ──▶</div>
+            <div style="flex:1; color:var(--orange);">? g</div>
+          </div>
+        </div>
+        <div style="margin-top:12px; background:#ecfdf5; padding:10px; border-radius:10px; font-weight:800; color:#065f46;">
+          1ブロック ＝ 60g ÷ 4 ＝ <span style="font-size:1.3rem; color:var(--orange);">15 g</span> ！
+        </div>
+      </div>
+    `,
+    text: `
+      <div class="miss-box">
+        <b>❌ テストのミス：300g</b><br>
+        「60 ÷ 0.2 ＝ 300」は、水60gを砂糖の量と勘違いしてしまったパターン。
+      </div>
+      <div class="good-box">
+        <b>✅ 魔法のテープ図なら一瞬！</b><br>
+        砂糖が <b>20%</b> なら、残りの水は <b>80%</b>。<br>
+        20%を1ブロックとすると、水は <b>4ブロック</b>（80÷20＝4）。<br>
+        4ブロックが60gだから、1ブロック（砂糖）は <b>60 ÷ 4 ＝ 15g</b>！
+      </div>
+    `
+  },
+  {
+    title: 'シーン5：大問4(5) 方程式での解き方（1行ずつ確認）',
+    audio: 'audio/rika/s4.mp3',
+    speech: 'シーン5。最後は方程式での解き方です。とかす砂糖をxグラムとすると、溶液は60たすxグラムになります。公式に当てはめると、60たすx分のxかける100イコール20。両辺に60たすxをかけて、100xイコール20かっこ60たすx。展開して整理すると80xイコール1200。よってxイコール15グラムとなります。',
+    visual: `
+      <div style="width:100%;" id="eqStepsWrap">
+        <div class="eq-step highlight" data-step="0">
+          <b>① 式を立てる：</b>
+          <span class="math-line">
+            <span class="frac"><span class="num">x</span><span class="den">60 ＋ x</span></span> × 100 ＝ 20
+          </span>
+        </div>
+        <div class="eq-step" data-step="1">
+          <b>② 分母 (60＋x) を両辺にかける：</b><br>
+          100x ＝ 20(60 ＋ x)
+        </div>
+        <div class="eq-step" data-step="2">
+          <b>③ カッコを外して移項する：</b><br>
+          100x ＝ 1200 ＋ 20x &nbsp;→&nbsp; <b>80x ＝ 1200</b>
+        </div>
+        <div class="eq-step" data-step="3">
+          <b>④ 両辺を80でわる：</b><br>
+          <span style="color:var(--emerald); font-size:1.15rem; font-weight:900;">x ＝ 15 [g]</span>
+        </div>
+      </div>
+    `,
+    text: `
+      <p><b>数学の方程式でも確実に解ける！</b></p>
+      <p>とかす砂糖を <b>x g</b> とすると、溶液（ぜんぶ）は <b>(60 ＋ x) g</b> になるのがポイント。</p>
+      <div class="rule-box">
+        💡 テスト本番のコツ<br>
+        「テープ図」でサッと答えを出して、「方程式」で確かめ算をすれば100%ミスしないよ！
+      </div>
+    `
+  }
+];
+
+let currentScene = 0;
+let isPlaying = false;
+let autoTimer = null;
+let eqTimer = null;
+
+const sceneTitleEl = document.getElementById('sceneTitle');
+const sceneBadgeEl = document.getElementById('sceneBadge');
+const sceneBodyEl = document.getElementById('sceneBody');
+const playerProgressEl = document.getElementById('playerProgress');
+const playPauseBtn = document.getElementById('playPauseBtn');
+const sceneDotsEl = document.getElementById('sceneDots');
+
+function renderDots() {
+  sceneDotsEl.innerHTML = '';
+  scenes.forEach((_, idx) => {
+    const dot = document.createElement('button');
+    dot.className = 'scene-dot' + (idx === currentScene ? ' active' : '');
+    dot.textContent = idx + 1;
+    dot.addEventListener('click', () => {
+      stopAutoPlay();
+      renderScene(idx, voiceEnabled);
+    });
+    sceneDotsEl.appendChild(dot);
+  });
+}
+
+function renderScene(idx, shouldSpeak = false) {
+  currentScene = idx;
+  const s = scenes[idx];
+  sceneTitleEl.textContent = s.title;
+  sceneBadgeEl.textContent = `${idx + 1} / ${scenes.length}`;
+  playerProgressEl.style.width = `${((idx + 1) / scenes.length) * 100}%`;
+  sceneBodyEl.innerHTML = `
+    <div class="scene-visual">${s.visual}</div>
+    <div class="scene-text">${s.text}</div>
+  `;
+  renderDots();
+
+  // シーン5の方程式ハイライトアニメーション
+  if (eqTimer) clearInterval(eqTimer);
+  if (idx === 4) {
+    let step = 0;
+    eqTimer = setInterval(() => {
+      step = (step + 1) % 4;
+      document.querySelectorAll('#eqStepsWrap .eq-step').forEach((el, i) => {
+        el.classList.toggle('highlight', i === step);
+      });
+    }, 1800);
+  }
+
+  if (shouldSpeak) {
+    speakScene(s);
+  }
+}
+
+function stopAutoPlay() {
+  isPlaying = false;
+  playPauseBtn.textContent = '▶ 自動再生';
+  playPauseBtn.classList.remove('btn-orange');
+  playPauseBtn.classList.add('btn-primary');
+  if (autoTimer) clearTimeout(autoTimer);
+  stopSpeech();
+}
+
+function playStepLoop() {
+  if (!isPlaying) return;
+  renderScene(currentScene, false);
+
+  const goNext = () => {
+    if (!isPlaying) return;
+    if (currentScene < scenes.length - 1) {
+      currentScene++;
+      playStepLoop();
+    } else {
+      stopAutoPlay();
+    }
+  };
+
+  if (voiceEnabled) {
+    speakScene(scenes[currentScene], () => {
+      autoTimer = setTimeout(goNext, 900);
+    });
+  } else {
+    autoTimer = setTimeout(goNext, 7000);
+  }
+}
+
+playPauseBtn.addEventListener('click', () => {
+  if (isPlaying) {
+    stopAutoPlay();
+  } else {
+    isPlaying = true;
+    playPauseBtn.textContent = '⏸ 一時停止';
+    playPauseBtn.classList.remove('btn-primary');
+    playPauseBtn.classList.add('btn-orange');
+    playStepLoop();
+  }
+});
+
+document.getElementById('prevSceneBtn').addEventListener('click', () => {
+  stopAutoPlay();
+  renderScene(Math.max(0, currentScene - 1), voiceEnabled);
+});
+document.getElementById('nextSceneBtn').addEventListener('click', () => {
+  stopAutoPlay();
+  renderScene(Math.min(scenes.length - 1, currentScene + 1), voiceEnabled);
+});
+
+renderScene(0, false);
+
+// ==================== タブ1：ビーカーシミュレーター ====================
+const simWater = document.getElementById('simWater');
+const simSolute = document.getElementById('simSolute');
+
+function updateSimulator() {
+  const w = Number(simWater.value);
+  const s = Number(simSolute.value);
+  const total = w + s;
+  const pct = total > 0 ? (s / total) * 100 : 0;
+
+  document.getElementById('simWaterVal').textContent = w;
+  document.getElementById('simSoluteVal').textContent = s;
+  document.getElementById('simWaterDisp').textContent = w;
+  document.getElementById('simSoluteDisp').textContent = s;
+  document.getElementById('simTotalDisp').textContent = total;
+  document.getElementById('simNumDisp').textContent = s;
+  document.getElementById('simDenDisp').textContent = total;
+  document.getElementById('simPctDisp').textContent = pct.toFixed(1);
+  document.getElementById('simBeakerLabel').textContent = `溶液 ${total}g（濃度 ${pct.toFixed(1)}%）`;
+
+  // 水位計算 (最大300gで高さ145px)
+  const h = Math.max(25, Math.min(148, (total / 250) * 140));
+  const y = 192 - h;
+  const liq = document.getElementById('simLiquid');
+  liq.setAttribute('y', y);
+  liq.setAttribute('height', h);
+  // 濃度に応じて少し色を濃くする
+  const alpha = Math.min(0.95, 0.35 + (pct / 100) * 0.65);
+  liq.setAttribute('fill', `rgba(56, 189, 248, ${alpha.toFixed(2)})`);
+
+  // 溶質の粒を描画（最大45個）
+  const pGroup = document.getElementById('simParticles');
+  pGroup.innerHTML = '';
+  const count = Math.min(45, Math.round(s * 0.6));
+  for (let i = 0; i < count; i++) {
+    const cx = 56 + ((i * 37) % 108);
+    const cy = y + 10 + ((i * 23) % Math.max(10, h - 18));
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', cx);
+    c.setAttribute('cy', cy);
+    c.setAttribute('r', '3.5');
+    c.setAttribute('fill', '#f97316');
+    c.setAttribute('stroke', '#fff');
+    c.setAttribute('stroke-width', '1');
+    pGroup.appendChild(c);
+  }
+}
+
+simWater.addEventListener('input', updateSimulator);
+simSolute.addEventListener('input', updateSimulator);
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    simWater.value = btn.dataset.w;
+    simSolute.value = btn.dataset.s;
+    updateSimulator();
+  });
+});
+updateSimulator();
+
+// ==================== タブ2：溶解度・再結晶シミュレーター ====================
+const tempSlider = document.getElementById('tempSlider');
+
+// 補間関数（20℃〜60℃）
+function getSolKNO3(t) {
+  // 20:31.6, 40:63.9, 60:109.2 の2次近似
+  const u = (t - 20) / 40;
+  return 31.6 + 51.6 * u + 26.0 * u * u;
+}
+function getSolNaCl(t) {
+  return 37.8 + ((39.0 - 37.8) * (t - 20)) / 40;
+}
+function getSolAlum(t) {
+  // 20:11.4, 40:23.8, 60:57.4 の2次近似
+  const u = (t - 20) / 40;
+  return 11.4 + 3.6 * u + 42.4 * u * u;
+}
+
+function updateSolubility() {
+  const t = Number(tempSlider.value);
+  document.getElementById('tempVal').textContent = t;
+
+  const x = 55 + (t / 60) * 340;
+  document.getElementById('tempLine').setAttribute('x1', x);
+  document.getElementById('tempLine').setAttribute('x2', x);
+
+  const kno3 = getSolKNO3(t);
+  const nacl = getSolNaCl(t);
+  const alum = getSolAlum(t);
+
+  const toY = g => 270 - (g / 120) * 240;
+
+  document.getElementById('dotKNO3').setAttribute('cx', x);
+  document.getElementById('dotKNO3').setAttribute('cy', toY(kno3));
+  document.getElementById('dotNaCl').setAttribute('cx', x);
+  document.getElementById('dotNaCl').setAttribute('cy', toY(nacl));
+  document.getElementById('dotAlum').setAttribute('cx', x);
+  document.getElementById('dotAlum').setAttribute('cy', toY(alum));
+
+  document.getElementById('limKNO3').textContent = kno3.toFixed(1);
+  document.getElementById('limNaCl').textContent = nacl.toFixed(1);
+  document.getElementById('limAlum').textContent = alum.toFixed(1);
+
+  const setStatus = (elId, lim) => {
+    const el = document.getElementById(elId);
+    if (50 > lim) {
+      const crystal = (50 - lim).toFixed(1);
+      el.textContent = `💎 ${crystal}g 結晶/残り`;
+      el.style.color = 'var(--red)';
+    } else {
+      el.textContent = '✨ 全部とけた！';
+      el.style.color = 'var(--emerald)';
+    }
+  };
+  setStatus('statusKNO3', kno3);
+  setStatus('statusNaCl', nacl);
+  setStatus('statusAlum', alum);
+}
+
+tempSlider.addEventListener('input', updateSolubility);
+document.querySelectorAll('.temp-preset').forEach(btn => {
+  btn.addEventListener('click', () => {
+    tempSlider.value = btn.dataset.t;
+    updateSolubility();
+  });
+});
+updateSolubility();
+
+// ==================== タブ3：弱点フラッシュカード ====================
+const flashcards = [
+  { id: 1, cat: 'chem', catLabel: '気体・ろ過・水溶液', q: 'ろ過した液を蒸発させて固体が残るのは「コーヒーシュガー」と「デンプン」のどちら？理由は？', a: 'コーヒーシュガー', tip: '粒子がろ紙の穴より小さく、通り抜けてしまうから！（デンプンはろ紙に残る）' },
+  { id: 2, cat: 'chem', catLabel: '気体・ろ過・水溶液', q: '水上置換法で気体を集めるとき、集気びんははじめにどのようにしておく？', a: '水で満たしておく', tip: '空気を追い出しておくために、びんを水でいっぱいにしておくよ。' },
+  { id: 3, cat: 'chem', catLabel: '気体・ろ過・水溶液', q: '①とかす液体　②とけた液全体　③2種類以上が混ざったもの（漢字で！）', a: '①溶媒　②溶液　③混合物', tip: '「媒体」や「混合物質」にならないよう、漢字2〜3文字で正確に覚えよう！' },
+  { id: 4, cat: 'chem', catLabel: '気体・ろ過・水溶液', q: 'アンモニアの特徴を2つ答えよう！', a: '水に溶けやすい・刺激臭がある', tip: 'ほかにも「空気より軽い（上方置換法）」「アルカリ性」もよく出るよ！' },
+  { id: 5, cat: 'quake', catLabel: '地震（プレート）', q: 'プレート境界bの周辺にひずみがたまる理由は？', a: '沈み込む海洋プレート(B)に、大陸プレート(A)が「引きずられる」から。', tip: 'テスト記述の超重要キーワードは「引きずられる」！これを入れると満点！' },
+  { id: 6, cat: 'volcano', catLabel: '火山・鉱物・火成岩', q: '現在活動している火山や、おおむね過去1万年以内に噴火した火山を何という？', a: '活火山（かっかざん）', tip: '漢字ミス注意！「激活山」ではなく、活動するの「活」＋「火山」。' },
+  { id: 7, cat: 'volcano', catLabel: '火山・鉱物・火成岩', q: '地下深くから上昇してきたマグマが一時的にたくわえられるところは？', a: 'マグマだまり', tip: '「だより」ではなく「だまり（溜まり）」！' },
+  { id: 8, cat: 'volcano', catLabel: '火山・鉱物・火成岩', q: 'マグマが冷えてできる一定の形や色の結晶を何という？また、無色・白色で不規則な結晶アは？', a: '鉱物（こうぶつ） ／ セキエイ', tip: '色の濃い有色鉱物は「カンラン石・キ石・カクセン石・クロウンモ」だよ。' },
+  { id: 9, cat: 'volcano', catLabel: '火山・鉱物・火成岩', q: '火山噴出物の3つ：①水蒸気などの気体　②直径2mm以下の粒　③小さな穴があいて軽いもの', a: '①火山ガス　②火山灰　③軽石', tip: '漢字指定が多いので「火山灰」「軽石」は書けるようにしておこう！' },
+  { id: 10, cat: 'volcano', catLabel: '火山・鉱物・火成岩', q: '3つの火山の形を、マグマのねばりけが強い順に並べると？', a: 'B（ドーム状）→ A（円すい形）→ C（なだらか）', tip: 'ねばりけが強いほど流れにくく、もり上がったドーム状になるよ！' },
+  { id: 11, cat: 'volcano', catLabel: '火山・鉱物・火成岩', q: 'マグマが冷え固まった岩石全体を何という？（漢字で）', a: '火成岩（かせいがん）', tip: '火成岩の中に「火山岩（急に冷えた）」と「深成岩（ゆっくり冷えた）」があるよ！' },
+  { id: 12, cat: 'volcano', catLabel: '火山・鉱物・火成岩', q: '斑状組織（斑晶＋石基）と等粒状組織、それぞれどっちが急に冷えた？', a: '急に冷えた＝斑状組織（火山岩） ／ ゆっくり＝等粒状組織（深成岩）', tip: '「新幹線はかりあげ（深成岩：かこう岩・せんりょく岩・はんれい岩）」も定番！' }
+];
+
+let masteredSet = new Set();
+let currentCat = 'all';
+
+function renderFlashcards() {
+  const grid = document.getElementById('fcGrid');
+  grid.innerHTML = '';
+  const list = currentCat === 'all' ? flashcards : flashcards.filter(f => f.cat === currentCat);
+
+  list.forEach(item => {
+    const isDone = masteredSet.has(item.id);
+    const card = document.createElement('div');
+    card.className = 'fc-card' + (isDone ? ' mastered' : '');
+    card.innerHTML = `
+      <div>
+        <span class="pill pill-blue">${item.catLabel}</span>
+        <div class="fc-q">Q. ${item.q}</div>
+        <div class="fc-a-wrap">
+          <div class="fc-ans">A. ${item.a}</div>
+          <div class="fc-tip">💡 ${item.tip}</div>
+        </div>
+      </div>
+      <div class="fc-footer">
+        <span>👆 タップで答えを見る</span>
+        <button class="check-btn ${isDone ? 'done' : ''}" type="button">${isDone ? '✓ 覚えた！' : '覚えた'}</button>
+      </div>
+    `;
+    card.addEventListener('click', (e) => {
+      if (e.target.classList.contains('check-btn')) {
+        e.stopPropagation();
+        if (masteredSet.has(item.id)) masteredSet.delete(item.id);
+        else masteredSet.add(item.id);
+        updateFcProgress();
+        renderFlashcards();
+      } else {
+        card.classList.toggle('flipped');
+      }
+    });
+    grid.appendChild(card);
+  });
+}
+
+function updateFcProgress() {
+  const done = masteredSet.size;
+  const total = flashcards.length;
+  document.getElementById('fcProgressBadge').textContent = `${done} / ${total} 覚えた！`;
+  document.getElementById('fcProgressBar').style.width = `${(done / total) * 100}%`;
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    renderFlashcards();
+  });
+});
+renderFlashcards();
+
+// ==================== タブ4：濃度チャレンジ問題 ====================
+const quizData = [
+  {
+    id: 1,
+    q: '食塩 15g をとかした、食塩水 60g の質量パーセント濃度は何%？',
+    unit: '%',
+    ans: 25,
+    explain: '食塩水60gがそのまま「溶液（ぜんぶ）」。 15 ÷ 60 × 100 ＝ <b>25%</b>！'
+  },
+  {
+    id: 2,
+    q: '水 80g に砂糖 20g をとかした砂糖水の質量パーセント濃度は何%？',
+    unit: '%',
+    ans: 20,
+    explain: 'まず溶液＝水80g＋砂糖20g＝100g。 20 ÷ 100 × 100 ＝ <b>20%</b>！'
+  },
+  {
+    id: 3,
+    q: '水 90g に食塩 10g をとかした食塩水の質量パーセント濃度は何%？',
+    unit: '%',
+    ans: 10,
+    explain: 'まず溶液＝水90g＋食塩10g＝100g。 10 ÷ 100 × 100 ＝ <b>10%</b>！'
+  },
+  {
+    id: 4,
+    q: '【ラスボス類題①】水 80g に砂糖を何gとかすと、濃度 20% の砂糖水になる？',
+    unit: 'g',
+    ans: 20,
+    explain: 'テープ図：砂糖20%＝1ブロック、水80%＝4ブロック。4ブロック＝80gなので、1ブロック＝80÷4＝<b>20g</b>！'
+  },
+  {
+    id: 5,
+    q: '【ラスボス類題②】水 75g に食塩を何gとかすと、濃度 25% の食塩水になる？',
+    unit: 'g',
+    ans: 25,
+    explain: 'テープ図：食塩25%＝1ブロック、水75%＝3ブロック。3ブロック＝75gなので、1ブロック＝75÷3＝<b>25g</b>！'
+  }
+];
+
+const solvedSet = new Set();
+
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  quizData.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    div.id = `quiz-${item.id}`;
+    div.innerHTML = `
+      <div class="quiz-q">第${idx + 1}問：${item.q}</div>
+      <div class="quiz-input-row">
+        <input type="number" step="0.1" class="quiz-input" id="qinput-${item.id}" placeholder="答え">
+        <span style="font-weight:800;">${item.unit}</span>
+        <button class="btn btn-primary" type="button" onclick="checkQuiz(${item.id})">答え合わせ</button>
+      </div>
+      <div class="quiz-feedback" id="qfb-${item.id}"></div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+window.checkQuiz = function(id) {
+  const item = quizData.find(q => q.id === id);
+  const input = document.getElementById(`qinput-${id}`);
+  const box = document.getElementById(`quiz-${id}`);
+  const fb = document.getElementById(`qfb-${id}`);
+  const val = parseFloat(input.value);
+
+  if (isNaN(val)) {
+    fb.innerHTML = '<span style="color:var(--orange); font-weight:700;">数字を入力してね！</span>';
+    fb.classList.add('show');
+    return;
+  }
+
+  if (Math.abs(val - item.ans) < 0.01) {
+    box.classList.remove('wrong');
+    box.classList.add('correct');
+    fb.innerHTML = `<b style="color:var(--emerald);">⭕ 大正解！</b> ${item.explain}`;
+    solvedSet.add(id);
+  } else {
+    box.classList.remove('correct');
+    box.classList.add('wrong');
+    fb.innerHTML = `<b style="color:var(--red);">❌ おしい！</b> 正解は <b>${item.ans}${item.unit}</b>。<br>💡 ${item.explain}`;
+  }
+  fb.classList.add('show');
+
+  document.getElementById('quizScoreBadge').textContent = `${solvedSet.size} / ${quizData.length} 正解`;
+  if (solvedSet.size === quizData.length) {
+    document.getElementById('celebrateBanner').classList.add('show');
+    launchConfetti();
+  }
+};
+
+renderQuiz();
+
+// ==================== 紙吹雪エフェクト ====================
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ['#2563eb', '#f97316', '#10b981', '#eab308', '#ec4899'];
+  const pieces = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    w: 8 + Math.random() * 6,
+    h: 5 + Math.random() * 5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    vy: 3 + Math.random() * 4,
+    vx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360,
+    vrot: (Math.random() - 0.5) * 10
+  }));
+
+  let frame = 0;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.vy;
+      p.x += p.vx;
+      p.rot += p.vrot;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 160) requestAnimationFrame(animate);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  animate();
+}
+</script>
+</body>
+</html>

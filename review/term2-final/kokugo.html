@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>中1国語 二学期期末テスト 間違いポイント解説動画</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+    :root {
+      --bg-app: #0f172a;
+      --stage-bg: #fcfbf7;
+      --ink: #1e293b;
+      --red-pen: #e11d48;
+      --blue-pen: #2563eb;
+      --green-pen: #059669;
+      --amber-pen: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans JP', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 65%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    /* Notebook grid background for video stage */
+    .notebook-stage {
+      background-color: var(--stage-bg);
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+    }
+
+    /* Animated beat reveal */
+    .beat {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .beat.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .strike-anim {
+      position: relative;
+      display: inline-block;
+    }
+
+    .strike-anim::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 52%;
+      height: 3px;
+      background: var(--red-pen);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.45s ease-out 0.15s;
+    }
+
+    .beat.visible .strike-anim::after {
+      transform: scaleX(1);
+    }
+
+    /* Custom range slider */
+    input[type="range"].scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f43f5e;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.35);
+      cursor: pointer;
+    }
+
+    input[type="range"].scrubber::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f43f5e;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.35);
+      cursor: pointer;
+    }
+
+    .chapter-btn.active {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: rgba(244, 63, 94, 0.7);
+      color: #ffffff;
+    }
+
+    .pulse-ring {
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 lg:p-6">
+  <div class="max-w-5xl mx-auto flex flex-col gap-4">
+    <!-- Top Header -->
+    <header class="flex flex-wrap items-center justify-between gap-2 px-1">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-rose-500 text-white font-black text-base shadow-lg shadow-rose-500/30">国</span>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
+            中1国語 二学期期末テスト 間違いポイント解説動画
+          </h1>
+          <p class="text-xs text-slate-400">
+            次のテストで大幅アップを目指す 3つの攻略ポイント
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">
+          文法・説明文・古文
+        </span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">
+          全7チャプター
+        </span>
+      </div>
+    </header>
+
+    <!-- Video Player Container -->
+    <main class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-700/80 shadow-2xl">
+      <!-- 16:9 Stage (fluid height on mobile so nothing clips) -->
+      <div id="videoStage" class="relative notebook-stage w-full min-h-[390px] sm:aspect-video flex flex-col justify-between overflow-hidden select-none cursor-pointer">
+        <!-- Top Scene Ribbon -->
+        <div class="flex items-center justify-between px-4 sm:px-6 py-2.5 bg-slate-900/95 text-white border-b border-slate-700/60">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="sceneBadge" class="shrink-0 px-2.5 py-0.5 rounded-md bg-rose-500 text-white text-xs font-extrabold tracking-wide">
+              SCENE 1 / 7
+            </span>
+            <span id="sceneTitle" class="text-xs sm:text-sm font-bold truncate text-slate-100">
+              オープニング＆全体ふりかえり
+            </span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="playingDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span id="statusLabel" class="text-[11px] font-semibold text-slate-300">一時停止中</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Scene Content -->
+        <div id="sceneBody" class="flex-1 px-4 sm:px-8 py-4 sm:py-5 flex flex-col justify-center overflow-y-auto">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Subtitle Overlay Bar -->
+        <div id="subtitleWrap" class="px-4 sm:px-8 pb-3 pt-1">
+          <div id="subtitleBox" class="mx-auto max-w-3xl bg-slate-900/90 text-white text-center text-xs sm:text-sm font-medium leading-relaxed px-4 py-2 rounded-xl shadow-lg border border-white/10">
+            再生ボタンを押すと、間違いのポイントを順番に解説します。
+          </div>
+        </div>
+
+        <!-- Center Start / Play Overlay (shown initially or when finished) -->
+        <div id="centerOverlay" class="absolute inset-0 bg-slate-900/55 backdrop-blur-[2px] flex flex-col items-center justify-center gap-3 z-20 transition-opacity duration-300">
+          <button id="bigPlayBtn" type="button" class="pulse-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-500 hover:bg-rose-400 active:scale-95 text-white flex items-center justify-center shadow-2xl transition">
+            <svg class="w-8 h-8 sm:w-9 sm:h-9 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+          <div class="text-center px-4">
+            <p id="overlayTitle" class="text-white font-extrabold text-base sm:text-xl drop-shadow">
+              解説動画を再生する
+            </p>
+            <p class="text-slate-200 text-xs sm:text-sm mt-0.5">
+              全7チャプター（約2分10秒）・音声読み上げON/OFF切替対応
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Player Control Bar -->
+      <div class="bg-slate-900 px-4 py-3 border-t border-slate-800 flex flex-col gap-2.5">
+        <!-- Scrubber + Chapter Markers -->
+        <div class="relative flex items-center">
+          <input id="scrubber" type="range" min="0" max="130" step="0.1" value="0" class="scrubber" aria-label="再生位置" />
+        </div>
+
+        <!-- Controls Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <button id="prevBtn" type="button" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition" title="前のチャプター">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button id="playPauseBtn" type="button" class="px-3.5 py-2 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+              <svg id="playIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              <span id="playPauseLabel">再生</span>
+            </button>
+            <button id="nextBtn" type="button" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition" title="次のチャプター">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+            <button id="restartBtn" type="button" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition" title="最初から再生">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 12a8 8 0 1 0-2.34 5.66L20 15"/></svg>
+            </button>
+            <span id="timeDisplay" class="ml-1 text-xs font-mono text-slate-300 tabular-nums">
+              00:00 / 02:10
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <!-- Voice Narration Toggle -->
+            <button id="voiceToggleBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/25 border border-emerald-500/50 text-emerald-200 hover:bg-emerald-600/35 text-xs font-bold flex items-center gap-1 transition">
+              <span id="voiceIcon">🔊</span>
+              <span id="voiceLabel">音声ON</span>
+            </button>
+            <!-- Subtitle Toggle -->
+            <button id="subToggleBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 text-xs font-bold transition">
+              字幕ON
+            </button>
+            <!-- Speed Button -->
+            <button id="speedBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 text-xs font-mono font-bold transition">
+              1.0x
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Chapter Navigation Strip -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3 sm:p-4">
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="text-xs sm:text-sm font-bold text-slate-200">チャプター一覧（クリックでジャンプ）</h2>
+        <span class="text-[11px] text-slate-400">Space：再生/停止 ・ ←/→：チャプター移動</span>
+      </div>
+      <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SCENES = [
+      {
+        id: 0,
+        badge: 'SCENE 1 / 7',
+        shortTitle: '全体ふりかえり',
+        title: 'オープニング：3つの攻略ポイントで大幅アップへ！',
+        duration: 26.0,
+        beats: [
+          {
+            at: 0,
+            audio: 'audio/kokugo/s0_b0.mp3',
+            subtitle: '今回の国語は平均点をしっかり突破！漢字と歴史的仮名遣いはなんと満点でした。'
+          },
+          {
+            at: 9.5,
+            audio: 'audio/kokugo/s0_b1.mp3',
+            subtitle: '伸びしろは「文法」「説明文」「古文」の3つに集中。ここを押さえれば一気に大幅アップが狙えます！'
+          },
+          {
+            at: 19.5,
+            audio: 'audio/kokugo/s0_b2.mp3',
+            subtitle: 'それでは、テストで間違えたポイントを順番にチェックしていきましょう。'
+          }
+        ],
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <div class="beat flex flex-col gap-3" data-beat="0">
+              <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                平均点をしっかり突破！
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">基礎はバッチリ！</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                  ✓ 漢字 満点
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                  ✓ 歴史的仮名遣い 満点
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <div class="beat bg-white rounded-xl p-3.5 shadow-sm border border-slate-200" data-beat="1">
+                <p class="text-xs font-extrabold text-rose-600 mb-2">今回の伸びしろ（重点復習トップ3）</p>
+                <div class="space-y-2 text-xs sm:text-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-800">① 大問六：竹取物語（古文）</span>
+                    <span class="font-black text-rose-600">最優先</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="h-full bg-rose-500 rounded-full" style="width: 40%"></div>
+                  </div>
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="font-bold text-slate-800">② 大問二：文法（形容詞・接続詞）</span>
+                    <span class="font-black text-amber-600">重要</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="h-full bg-amber-500 rounded-full" style="width: 55%"></div>
+                  </div>
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="font-bold text-slate-800">③ 大問五：説明文（抜き出し・記述）</span>
+                    <span class="font-black text-blue-600">重要</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="h-full bg-blue-500 rounded-full" style="width: 47%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="beat bg-slate-900 text-white rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between" data-beat="2">
+                <span>この3つを攻略するだけで…</span>
+                <span class="text-amber-300 font-black">大幅スコアアップ可能！</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 1,
+        badge: 'SCENE 2 / 7',
+        shortTitle: '文法① 形容詞の語幹',
+        title: 'ポイント① 文法：形容詞の語幹と見分け方（大問二 問二・問三）',
+        duration: 27.3,
+        beats: [
+          {
+            at: 0,
+            audio: 'audio/kokugo/s1_b0.mp3',
+            subtitle: '大問二の問二「形容詞の語幹」では、変わらない部分（語幹）と変わる部分（語尾）の区別に注意！'
+          },
+          {
+            at: 9.4,
+            audio: 'audio/kokugo/s1_b1.mp3',
+            subtitle: '「するどい」の語幹は「い」ではなく「するど」。「ひろい」も「ひろ」が正解です。'
+          },
+          {
+            at: 17.5,
+            audio: 'audio/kokugo/s1_b2.mp3',
+            subtitle: '問三は名詞ではなく形容詞を抜き出す問題。「白く」「苦かっ」のように活用した形を見抜きましょう。'
+          }
+        ],
+        render: () => `
+          <div class="flex flex-col gap-3">
+            <div class="beat grid grid-cols-1 sm:grid-cols-2 gap-3" data-beat="0">
+              <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+                <div class="text-[11px] font-extrabold text-amber-700 bg-amber-100 inline-block px-2 py-0.5 rounded mb-2">大問二 問二①「ひろい」の語幹</div>
+                <div class="flex items-center gap-3 text-base sm:text-lg font-black">
+                  <span class="strike-anim text-slate-400">ひど</span>
+                  <span class="text-rose-500">→</span>
+                  <span class="text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">ひろ</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1.5">「ひろ・い」の変わらない前半分＝<strong>ひろ</strong></p>
+              </div>
+              <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+                <div class="text-[11px] font-extrabold text-amber-700 bg-amber-100 inline-block px-2 py-0.5 rounded mb-2">大問二 問二②「するどい」の語幹</div>
+                <div class="flex items-center gap-3 text-base sm:text-lg font-black">
+                  <span class="strike-anim text-slate-400">い</span>
+                  <span class="text-rose-500">→</span>
+                  <span class="text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">するど</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1.5">「い」は活用語尾！語幹は<strong>するど</strong></p>
+              </div>
+            </div>
+
+            <div class="beat bg-blue-50 border border-blue-200 rounded-xl p-3.5" data-beat="1">
+              <p class="text-xs font-extrabold text-blue-800 mb-1">見分け方のコツ</p>
+              <p class="text-xs sm:text-sm text-slate-800">
+                「するど<span class="text-rose-600 font-bold">く</span>」「するど<span class="text-rose-600 font-bold">い</span>」「するど<span class="text-rose-600 font-bold">けれ</span>ば」と変化させて、<span class="underline decoration-2 decoration-blue-500 font-bold">絶対に変わらない部分</span>が語幹！
+              </p>
+            </div>
+
+            <div class="beat bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm" data-beat="2">
+              <div class="text-[11px] font-extrabold text-rose-700 bg-rose-100 inline-block px-2 py-0.5 rounded mb-2">大問二 問三「形容詞の抜き出し」</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                <div class="bg-slate-50 rounded-lg p-2.5">
+                  ① チョークの粉で服が<strong class="text-emerald-700">白く</strong>なってしまった。<br/>
+                  <span class="text-slate-400 line-through">服（名詞）</span> → <strong class="text-emerald-700">白く</strong>（←白い）
+                </div>
+                <div class="bg-slate-50 rounded-lg p-2.5">
+                  ② 炭のように焦げたパンは<strong class="text-emerald-700">苦かっ</strong>た。<br/>
+                  <span class="text-slate-400 line-through">パン（名詞）</span> → <strong class="text-emerald-700">苦かっ</strong>（←苦い）
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        badge: 'SCENE 3 / 7',
+        shortTitle: '文法② 活用形と接続詞',
+        title: 'ポイント① 文法：活用形＆接続詞の働き（大問二 問四・問八）',
+        duration: 25.3,
+        beats: [
+          {
+            at: 0,
+            audio: 'audio/kokugo/s2_b0.mp3',
+            subtitle: '形容詞の活用形は、後ろに続く言葉とセットで覚えると迷わなくなります。'
+          },
+          {
+            at: 7.5,
+            audio: 'audio/kokugo/s2_b1.mp3',
+            subtitle: '「まぶしければ」は「ば」に続くので仮定形、「寒かろう」は「う」に続くので未然形です。'
+          },
+          {
+            at: 15.7,
+            audio: 'audio/kokugo/s2_b2.mp3',
+            subtitle: '接続詞の「しかも」は付け加える『並列・累加』、「もしくは」は選ぶ『対比・選択』と覚えましょう！'
+          }
+        ],
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="flex flex-col gap-2.5">
+              <div class="beat bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm" data-beat="0">
+                <p class="text-xs font-extrabold text-blue-700 mb-2">形容詞の活用形：後ろの言葉で判断！</p>
+                <div class="grid grid-cols-2 gap-1.5 text-xs">
+                  <div class="bg-blue-50 rounded-lg p-2"><strong>未然形（ア）</strong><br/>〜かろ ＋ <strong>う</strong></div>
+                  <div class="bg-slate-50 rounded-lg p-2"><strong>連用形（イ）</strong><br/>〜く・かっ ＋ た/て</div>
+                  <div class="bg-slate-50 rounded-lg p-2"><strong>終止形（ウ）</strong><br/>〜い ＋ <strong>。</strong></div>
+                  <div class="bg-blue-50 rounded-lg p-2"><strong>仮定形（オ）</strong><br/>〜けれ ＋ <strong>ば</strong></div>
+                </div>
+              </div>
+              <div class="beat bg-rose-50 border border-rose-200 rounded-xl p-3 text-xs sm:text-sm space-y-1.5" data-beat="1">
+                <div>③ もし<strong>まぶしけれ</strong>ば → <span class="strike-anim text-slate-400">ウ</span> <strong class="text-emerald-700">オ（仮定形）</strong></div>
+                <div>④ 外は<strong>寒かろ</strong>う → <span class="strike-anim text-slate-400">オ</span> <strong class="text-emerald-700">ア（未然形）</strong></div>
+              </div>
+            </div>
+
+            <div class="beat bg-white rounded-xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between gap-3" data-beat="2">
+              <div>
+                <div class="text-[11px] font-extrabold text-amber-700 bg-amber-100 inline-block px-2 py-0.5 rounded mb-2">大問二 問八：接続詞の働き</div>
+                <div class="space-y-2.5 text-xs sm:text-sm">
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <p class="font-bold text-slate-800">① 髪がびしょびしょ。<u>しかも</u>教科書もしわしわ。</p>
+                    <p class="mt-1">
+                      <span class="strike-anim text-slate-400">ア 順接</span> → <strong class="text-emerald-700">ウ 並列・累加</strong>（さらに付け加える）
+                    </p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <p class="font-bold text-slate-800">② 五分、<u>もしくは</u>十分くらい見直したい。</p>
+                    <p class="mt-1">
+                      <span class="strike-anim text-slate-400">ウ 並列・累加</span> → <strong class="text-emerald-700">エ 対比・選択</strong>（どちらかを選ぶ）
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        badge: 'SCENE 4 / 7',
+        shortTitle: '説明文① 抜き出しのズレ',
+        title: 'ポイント② 説明文『シジュウカラ』抜き出しのズレ（大問五 問二・問三）',
+        duration: 30.6,
+        beats: [
+          {
+            at: 0,
+            audio: 'audio/kokugo/s3_b0.mp3',
+            subtitle: '説明文の抜き出し問題は、「どこから抜き始めるか」と「何が聞かれているか」のチェックが命です。'
+          },
+          {
+            at: 9.4,
+            audio: 'audio/kokugo/s3_b1.mp3',
+            subtitle: '問二(1)は予想した「行動」なので、「もし」ではなく「ヘビを警戒（するようなしぐさ）」から抜きます。'
+          },
+          {
+            at: 19.0,
+            audio: 'audio/kokugo/s3_b2.mp3',
+            subtitle: '問三(2)は実験の「結果」を聞かれています。「小枝を大きく」は条件。正解は「小枝に接近」です！'
+          }
+        ],
+        render: () => `
+          <div class="flex flex-col gap-3">
+            <div class="beat bg-blue-900 text-white rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold" data-beat="0">
+              鉄則：抜き出し前は「聞かれている対象（行動？ 結果？ 理由？）」に線を引く！
+            </div>
+
+            <div class="beat bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm" data-beat="1">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">問二(1) 筆者が予想した「行動」（13字・最初5字）</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-black">
+                <span class="strike-anim text-slate-400">もし「ジャ</span>
+                <span class="text-rose-500">→</span>
+                <span class="text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">ヘビを警戒</span>
+                <span class="text-xs font-normal text-slate-500">（「ヘビを警戒するようなしぐさ」）</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">「もし〜」は文のつなぎ。<strong>行動の中身そのもの</strong>から抜き始めよう。</p>
+            </div>
+
+            <div class="beat bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm" data-beat="2">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-extrabold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">問三(2) どのような「結果」となったか（25字・最初5字）</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-black">
+                <span class="strike-anim text-slate-400">小枝を大き</span>
+                <span class="text-rose-500">→</span>
+                <span class="text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">小枝に接近</span>
+                <span class="text-xs font-normal text-slate-500">（「小枝に接近するシジュウカラはほとんどいませんでした。」）</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">「小枝を大きく左右に揺らし…」は<strong>実験のやり方（条件）</strong>。聞かれているのは<strong>結果</strong>！</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        badge: 'SCENE 5 / 7',
+        shortTitle: '説明文② 記述の2つのワナ',
+        title: 'ポイント② 説明文『シジュウカラ』記述問題の2つのワナ（大問五 問五）',
+        duration: 29.3,
+        beats: [
+          {
+            at: 0,
+            audio: 'audio/kokugo/s4_b0.mp3',
+            subtitle: '配点3点の記述問題（問五）では、惜しいミスが2つ重なってしまいました。'
+          },
+          {
+            at: 7.5,
+            audio: 'audio/kokugo/s4_b1.mp3',
+            subtitle: '1つ目は文末指定。「〜こと。」と指定されているのに「〜から。」にしてしまうと即減点です。'
+          },
+          {
+            at: 18.6,
+            audio: 'audio/kokugo/s4_b2.mp3',
+            subtitle: '2つ目は因果の向き。「見間違えて鳴いた」ではなく「鳴き声を聞いてヘビをイメージし、探す行動をとる」が正解！'
+          }
+        ],
+        render: () => `
+          <div class="flex flex-col gap-3">
+            <div class="beat bg-rose-50 border border-rose-200 rounded-xl p-3.5" data-beat="0">
+              <div class="text-[11px] font-extrabold text-rose-700 mb-1">惜しかった解答パターン</div>
+              <p class="text-xs sm:text-sm font-bold text-slate-800 leading-relaxed">
+                小枝をヘビと見間違えたシジュウカラが、「ジャージャー」という鳴き声をした<span class="bg-rose-200 text-rose-900 px-1 rounded">から。</span>
+              </p>
+            </div>
+
+            <div class="beat grid grid-cols-1 sm:grid-cols-2 gap-2.5" data-beat="1">
+              <div class="bg-white border-l-4 border-rose-500 rounded-r-xl p-3 shadow-sm">
+                <p class="text-xs font-extrabold text-rose-600">ワナ① 文末指定ミス</p>
+                <p class="text-xs text-slate-700 mt-1">条件2は<strong>「〜こと。」</strong>。書き終わったら必ず最後に文末を確認！</p>
+              </div>
+              <div class="bg-white border-l-4 border-amber-500 rounded-r-xl p-3 shadow-sm">
+                <p class="text-xs font-extrabold text-amber-700">ワナ② 原因と結果が逆</p>
+                <p class="text-xs text-slate-700 mt-1">× 見間違えて鳴いた<br/>〇 <strong>鳴き声を聞いて</strong>ヘビをイメージした</p>
+              </div>
+            </div>
+
+            <div class="beat bg-emerald-50 border-2 border-emerald-400 rounded-xl p-3.5 shadow-sm" data-beat="2">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-extrabold text-emerald-800">模範解答（35〜40字・条件クリア）</span>
+                <span class="text-[11px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">満点モデル</span>
+              </div>
+              <p class="text-xs sm:text-base font-black text-emerald-950 leading-relaxed">
+                「ジャージャー」という<span class="underline decoration-emerald-500">鳴き声</span>で<span class="underline decoration-emerald-500">ヘビ</span>をイメージし、ヘビを探すための行動をとる<span class="bg-emerald-200 px-1 rounded">こと。</span>
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        badge: 'SCENE 6 / 7',
+        shortTitle: '古文① 読み・係り結び・訳',
+        title: 'ポイント③ 古文『竹取物語』読み・係り結び・重要語句（大問六 問二・三・六）',
+        duration: 30.2,
+        beats: [
+          {
+            at: 0,
+            audio: 'audio/kokugo/s5_b0.mp3',
+            subtitle: '古文は知識の細かいミスで点数を落としがち。まずは古典特有の読み方「しろかね」「けふり」は濁点なし！'
+          },
+          {
+            at: 10.8,
+            audio: 'audio/kokugo/s5_b1.mp3',
+            subtitle: '係り結び（問三）は「結び」ではなく、係助詞の「なむ」「ぞ」を答える問題でした。'
+          },
+          {
+            at: 18.6,
+            audio: 'audio/kokugo/s5_b2.mp3',
+            subtitle: '現代語訳（問六）は「いと＝とても」の訳し漏れに注意。「さすがに＝やはり」「いとほし＝気の毒」も頻出です！'
+          }
+        ],
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="beat bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex flex-col gap-2" data-beat="0">
+              <span class="self-start text-[11px] font-extrabold bg-rose-100 text-rose-700 px-2 py-0.5 rounded">問二：古典の読み</span>
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div>
+                  <span class="text-slate-500">① 銀：</span>
+                  <span class="strike-anim text-slate-400 font-bold">しろがね</span> → <strong class="text-emerald-700">しろかね</strong>
+                </div>
+                <div>
+                  <span class="text-slate-500">④ 煙：</span>
+                  <span class="strike-anim text-slate-400 font-bold">けぶり</span> → <strong class="text-emerald-700">けふり</strong>
+                </div>
+              </div>
+              <p class="text-[11px] text-rose-600 font-bold mt-auto bg-rose-50 p-2 rounded-lg">
+                先生も赤字で注意！濁点をつけない！
+              </p>
+            </div>
+
+            <div class="beat bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex flex-col gap-2" data-beat="1">
+              <span class="self-start text-[11px] font-extrabold bg-blue-100 text-blue-700 px-2 py-0.5 rounded">問三：係り結び</span>
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div>
+                  (1) 竹<strong class="text-emerald-700">なむ</strong>一筋あり<span class="text-slate-400">ける</span><br/>
+                  <span class="strike-anim text-slate-400">ける</span> → <strong class="text-emerald-700">なむ</strong>
+                </div>
+                <div>
+                  (2) 立ち上ると<strong class="text-emerald-700">ぞ</strong>、言ひ伝へ<span class="text-slate-400">たる</span><br/>
+                  <span class="strike-anim text-slate-400">る</span> → <strong class="text-emerald-700">ぞ</strong>
+                </div>
+              </div>
+              <p class="text-[11px] text-blue-700 font-bold mt-auto bg-blue-50 p-2 rounded-lg">
+                「係助詞」を答える問題だった！
+              </p>
+            </div>
+
+            <div class="beat bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex flex-col gap-2" data-beat="2">
+              <span class="self-start text-[11px] font-extrabold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">問六：重要古語の訳</span>
+              <div class="space-y-1.5 text-xs">
+                <div class="p-1.5 rounded bg-amber-50">
+                  <strong>いとうつくしうて</strong><br/>
+                  <span class="text-rose-600 font-bold">「とても」</span>かわいらしい
+                </div>
+                <div class="p-1.5 rounded bg-slate-50">
+                  <strong>さすがに</strong> → <strong class="text-emerald-700">やはり</strong>
+                </div>
+                <div class="p-1.5 rounded bg-slate-50">
+                  <strong>いとほし</strong> → <strong class="text-emerald-700">気の毒</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        badge: 'SCENE 7 / 7',
+        shortTitle: '古文② 主語＆3つの約束',
+        title: 'ポイント③ 古文の主語把握＆次回のテストに向けた3つの約束',
+        duration: 31.2,
+        beats: [
+          {
+            at: 0,
+            audio: 'audio/kokugo/s6_b0.mp3',
+            subtitle: '古文は主語が省略されます。問八はB＝くらもちの皇子、C＝天人、D＝かぐや姫と整理して読めばバッチリ！'
+          },
+          {
+            at: 11.3,
+            audio: 'audio/kokugo/s6_b1.mp3',
+            subtitle: '次のテストでは「設問の条件に線を引く」「文法をセットで復習」「古文は主語メモ音読」の3つを実践しよう。'
+          },
+          {
+            at: 21.7,
+            audio: 'audio/kokugo/s6_b2.mp3',
+            subtitle: '基礎の漢字と仮名遣いはもう完璧！この3つを意識して、次はさらに大幅アップを狙いましょう！'
+          }
+        ],
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="beat bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm" data-beat="0">
+              <div class="text-[11px] font-extrabold text-purple-700 bg-purple-100 inline-block px-2 py-0.5 rounded mb-2">
+                大問六 問八：誰の動作か（主語の整理）
+              </div>
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                  <span>B「この山の名を何とか申す」</span>
+                  <strong class="text-emerald-700">イ くらもちの皇子</strong>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                  <span>C 天の羽衣うち着せたてまつり…</span>
+                  <strong class="text-emerald-700">カ 天人</strong>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                  <span>D 車に乗りて百人ばかり具して…</span>
+                  <strong class="text-emerald-700">ア かぐや姫</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <div class="beat bg-slate-900 text-white rounded-xl p-3.5 shadow-sm" data-beat="1">
+                <p class="text-xs font-extrabold text-amber-300 mb-2">次回大幅アップを目指す 3つの約束</p>
+                <ol class="space-y-1.5 text-xs sm:text-sm">
+                  <li><strong class="text-rose-400">1.</strong> 設問の条件（文末・字数・対象）に<strong>線を引く</strong></li>
+                  <li><strong class="text-amber-300">2.</strong> 形容詞の活用と接続詞を<strong>セットで復習</strong></li>
+                  <li><strong class="text-emerald-400">3.</strong> 古文は<strong>重要語句＋主語メモ</strong>で音読</li>
+                </ol>
+              </div>
+              <div class="beat bg-emerald-100 border border-emerald-300 text-emerald-900 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold text-center" data-beat="2">
+                漢字＆仮名遣いはすでに満点！次は大幅アップを狙おう！
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // Precompute scene start/end times
+    let totalDuration = 0;
+    SCENES.forEach((s) => {
+      s.start = totalDuration;
+      totalDuration += s.duration;
+      s.end = totalDuration;
+    });
+
+    const SPEEDS = [0.75, 1.0, 1.25, 1.5];
+
+    const state = {
+      currentTime: 0,
+      isPlaying: false,
+      currentSceneIdx: -1,
+      currentBeatIdx: -1,
+      speedIdx: 1,
+      voiceEnabled: true,
+      subtitlesEnabled: true,
+      rafId: null,
+      lastFrameTs: null,
+      audioCtx: null,
+      currentAudio: null
+    };
+
+    // DOM Elements
+    const videoStage = document.getElementById('videoStage');
+    const sceneBadge = document.getElementById('sceneBadge');
+    const sceneTitle = document.getElementById('sceneTitle');
+    const sceneBody = document.getElementById('sceneBody');
+    const subtitleWrap = document.getElementById('subtitleWrap');
+    const subtitleBox = document.getElementById('subtitleBox');
+    const centerOverlay = document.getElementById('centerOverlay');
+    const overlayTitle = document.getElementById('overlayTitle');
+    const bigPlayBtn = document.getElementById('bigPlayBtn');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const playPauseLabel = document.getElementById('playPauseLabel');
+    const playingDot = document.getElementById('playingDot');
+    const statusLabel = document.getElementById('statusLabel');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const scrubber = document.getElementById('scrubber');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const voiceToggleBtn = document.getElementById('voiceToggleBtn');
+    const voiceIcon = document.getElementById('voiceIcon');
+    const voiceLabel = document.getElementById('voiceLabel');
+    const subToggleBtn = document.getElementById('subToggleBtn');
+    const speedBtn = document.getElementById('speedBtn');
+    const chapterGrid = document.getElementById('chapterGrid');
+
+    scrubber.max = String(totalDuration);
+
+    function formatTime(sec) {
+      const clamped = Math.max(0, Math.min(totalDuration, sec));
+      const m = Math.floor(clamped / 60);
+      const s = Math.floor(clamped % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function playChime() {
+      if (!state.voiceEnabled) return;
+      try {
+        if (!state.audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          state.audioCtx = new AudioCtx();
+        }
+        if (state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume();
+        }
+        const now = state.audioCtx.currentTime;
+        const osc = state.audioCtx.createOscillator();
+        const gain = state.audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(state.audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      } catch (e) {
+        // Ignore audio errors in restricted environments
+      }
+    }
+
+    const narrationAudio = new Audio();
+    narrationAudio.preload = 'auto';
+    let audioPlayToken = 0;
+
+    function stopSpeech() {
+      audioPlayToken++;
+      try {
+        narrationAudio.pause();
+        narrationAudio.onended = null;
+        narrationAudio.onerror = null;
+        narrationAudio.onloadedmetadata = null;
+        state.currentAudio = null;
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    function speakFallback(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const uttr = new SpeechSynthesisUtterance(text);
+        uttr.lang = 'ja-JP';
+        uttr.rate = Math.min(1.6, Math.max(0.8, SPEEDS[state.speedIdx] * 1.05));
+        window.speechSynthesis.speak(uttr);
+      } catch (e) {
+        // Ignore speech synthesis errors
+      }
+    }
+
+    function speakBeat(beat, offsetSec = 0) {
+      if (!state.voiceEnabled || !state.isPlaying || !beat) return;
+      stopSpeech();
+      const token = ++audioPlayToken;
+      if (beat.audio) {
+        try {
+          narrationAudio.src = beat.audio;
+          narrationAudio.playbackRate = SPEEDS[state.speedIdx];
+          state.currentAudio = narrationAudio;
+
+          const applySeek = () => {
+            if (token !== audioPlayToken) return;
+            if (offsetSec > 0.15 && Number.isFinite(narrationAudio.duration) && offsetSec < narrationAudio.duration - 0.1) {
+              try { narrationAudio.currentTime = offsetSec; } catch (_) {}
+            }
+          };
+
+          narrationAudio.onloadedmetadata = applySeek;
+          narrationAudio.onerror = () => {
+            if (token === audioPlayToken) {
+              state.currentAudio = null;
+              speakFallback(beat.subtitle);
+            }
+          };
+
+          const p = narrationAudio.play();
+          if (narrationAudio.readyState >= 1) {
+            applySeek();
+          }
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              if (token === audioPlayToken) {
+                state.currentAudio = null;
+                speakFallback(beat.subtitle);
+              }
+            });
+          }
+          return;
+        } catch (e) {
+          // Fall back to Web Speech API
+        }
+      }
+      speakFallback(beat.subtitle);
+    }
+
+    function findSceneIndex(t) {
+      for (let i = 0; i < SCENES.length; i++) {
+        if (t < SCENES[i].end || i === SCENES.length - 1) {
+          return i;
+        }
+      }
+      return 0;
+    }
+
+    function renderChapterButtons() {
+      chapterGrid.innerHTML = '';
+      SCENES.forEach((scene, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chapter-btn text-left px-3 py-2 rounded-xl border border-slate-700/80 bg-slate-800/70 hover:bg-slate-800 text-slate-300 transition flex items-center justify-between gap-2';
+        btn.dataset.sceneIdx = String(idx);
+        btn.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold text-rose-400">CH.${idx + 1}</div>
+            <div class="text-xs font-bold truncate">${scene.shortTitle}</div>
+          </div>
+          <span class="text-[11px] font-mono text-slate-400 shrink-0">${formatTime(scene.start)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          jumpToScene(idx, true);
+        });
+        chapterGrid.appendChild(btn);
+      });
+    }
+
+    function updateChapterHighlight(sceneIdx) {
+      const buttons = chapterGrid.querySelectorAll('.chapter-btn');
+      buttons.forEach((btn, idx) => {
+        if (idx === sceneIdx) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    function renderAtTime(t, triggerSpeech) {
+      const sceneIdx = findSceneIndex(t);
+      const scene = SCENES[sceneIdx];
+      const localT = Math.max(0, t - scene.start);
+
+      // Update scene DOM if changed
+      if (state.currentSceneIdx !== sceneIdx) {
+        state.currentSceneIdx = sceneIdx;
+        state.currentBeatIdx = -1;
+        sceneBadge.textContent = scene.badge;
+        sceneTitle.textContent = scene.title;
+        sceneBody.innerHTML = scene.render();
+        updateChapterHighlight(sceneIdx);
+        if (triggerSpeech) {
+          playChime();
+        }
+      }
+
+      // Determine active beat
+      let beatIdx = 0;
+      for (let i = 0; i < scene.beats.length; i++) {
+        if (localT >= scene.beats[i].at) {
+          beatIdx = i;
+        }
+      }
+
+      // Reveal beats up to beatIdx
+      const beatEls = sceneBody.querySelectorAll('.beat');
+      beatEls.forEach((el) => {
+        const b = Number(el.dataset.beat || 0);
+        if (b <= beatIdx) {
+          el.classList.add('visible');
+        } else {
+          el.classList.remove('visible');
+        }
+      });
+
+      // Update subtitle & trigger narration on beat change
+      if (state.currentBeatIdx !== beatIdx) {
+        state.currentBeatIdx = beatIdx;
+        const beat = scene.beats[beatIdx];
+        subtitleBox.textContent = beat.subtitle;
+        if (triggerSpeech && state.isPlaying) {
+          speakBeat(beat, 0);
+        }
+      }
+
+      scrubber.value = String(t.toFixed(1));
+      timeDisplay.textContent = `${formatTime(t)} / ${formatTime(totalDuration)}`;
+    }
+
+    function updatePlayUI() {
+      if (state.isPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        playPauseLabel.textContent = '一時停止';
+        playingDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        statusLabel.textContent = '再生中';
+        centerOverlay.classList.add('opacity-0', 'pointer-events-none');
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        playPauseLabel.textContent = state.currentTime >= totalDuration - 0.1 ? 'もう一度' : '再生';
+        playingDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        statusLabel.textContent = state.currentTime >= totalDuration - 0.1 ? '再生終了' : '一時停止中';
+        if (state.currentTime >= totalDuration - 0.1) {
+          overlayTitle.textContent = 'もう一度はじめから再生する';
+          centerOverlay.classList.remove('opacity-0', 'pointer-events-none');
+        }
+      }
+    }
+
+    function tick(ts) {
+      if (!state.isPlaying) return;
+      if (state.lastFrameTs === null) {
+        state.lastFrameTs = ts;
+      }
+      const dt = ((ts - state.lastFrameTs) / 1000) * SPEEDS[state.speedIdx];
+      state.lastFrameTs = ts;
+      state.currentTime += dt;
+
+      if (state.currentTime >= totalDuration) {
+        state.currentTime = totalDuration;
+        renderAtTime(state.currentTime, false);
+        pauseVideo();
+        return;
+      }
+
+      renderAtTime(state.currentTime, true);
+      state.rafId = requestAnimationFrame(tick);
+    }
+
+    function playVideo() {
+      if (state.currentTime >= totalDuration - 0.1) {
+        state.currentTime = 0;
+        state.currentSceneIdx = -1;
+        state.currentBeatIdx = -1;
+      }
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+      }
+      state.isPlaying = true;
+      state.lastFrameTs = null;
+      centerOverlay.classList.add('opacity-0', 'pointer-events-none');
+      updatePlayUI();
+
+      // Speak current beat immediately on play
+      const sceneIdx = findSceneIndex(state.currentTime);
+      const scene = SCENES[sceneIdx];
+      const localT = Math.max(0, state.currentTime - scene.start);
+      let beatIdx = 0;
+      for (let i = 0; i < scene.beats.length; i++) {
+        if (localT >= scene.beats[i].at) beatIdx = i;
+      }
+      renderAtTime(state.currentTime, false);
+      const currentBeat = scene.beats[beatIdx];
+      speakBeat(currentBeat, Math.max(0, localT - currentBeat.at));
+
+      state.rafId = requestAnimationFrame(tick);
+    }
+
+    function pauseVideo() {
+      state.isPlaying = false;
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+      stopSpeech();
+      updatePlayUI();
+    }
+
+    function togglePlay() {
+      if (state.isPlaying) {
+        pauseVideo();
+      } else {
+        playVideo();
+      }
+    }
+
+    function jumpToScene(idx, autoPlay) {
+      const clamped = Math.max(0, Math.min(SCENES.length - 1, idx));
+      state.currentTime = SCENES[clamped].start;
+      state.currentSceneIdx = -1;
+      state.currentBeatIdx = -1;
+      stopSpeech();
+      if (autoPlay) {
+        playVideo();
+      } else {
+        renderAtTime(state.currentTime, false);
+        updatePlayUI();
+      }
+    }
+
+    // Event Listeners
+    bigPlayBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playVideo();
+    });
+
+    videoStage.addEventListener('click', () => {
+      togglePlay();
+    });
+
+    playPauseBtn.addEventListener('click', () => {
+      togglePlay();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      const target = Math.max(0, state.currentSceneIdx - 1);
+      jumpToScene(target, state.isPlaying);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const target = Math.min(SCENES.length - 1, state.currentSceneIdx + 1);
+      jumpToScene(target, state.isPlaying);
+    });
+
+    restartBtn.addEventListener('click', () => {
+      jumpToScene(0, true);
+    });
+
+    scrubber.addEventListener('input', () => {
+      state.currentTime = Number(scrubber.value);
+      state.currentBeatIdx = -1;
+      stopSpeech();
+      renderAtTime(state.currentTime, false);
+    });
+
+    voiceToggleBtn.addEventListener('click', () => {
+      state.voiceEnabled = !state.voiceEnabled;
+      if (state.voiceEnabled) {
+        voiceIcon.textContent = '🔊';
+        voiceLabel.textContent = '音声ON';
+        voiceToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-600/25 border border-emerald-500/50 text-emerald-200 hover:bg-emerald-600/35 text-xs font-bold flex items-center gap-1 transition';
+        if (state.isPlaying && state.currentSceneIdx >= 0 && state.currentBeatIdx >= 0) {
+          const s = SCENES[state.currentSceneIdx];
+          const b = s.beats[state.currentBeatIdx];
+          const localT = Math.max(0, state.currentTime - s.start);
+          speakBeat(b, Math.max(0, localT - b.at));
+        }
+      } else {
+        stopSpeech();
+        voiceIcon.textContent = '🔇';
+        voiceLabel.textContent = '音声OFF';
+        voiceToggleBtn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:bg-slate-700 text-xs font-bold flex items-center gap-1 transition';
+      }
+    });
+
+    subToggleBtn.addEventListener('click', () => {
+      state.subtitlesEnabled = !state.subtitlesEnabled;
+      subtitleWrap.classList.toggle('hidden', !state.subtitlesEnabled);
+      subToggleBtn.textContent = state.subtitlesEnabled ? '字幕ON' : '字幕OFF';
+    });
+
+    speedBtn.addEventListener('click', () => {
+      state.speedIdx = (state.speedIdx + 1) % SPEEDS.length;
+      speedBtn.textContent = `${SPEEDS[state.speedIdx].toFixed(2).replace(/0$/, '')}x`;
+      if (state.currentAudio) {
+        state.currentAudio.playbackRate = SPEEDS[state.speedIdx];
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        jumpToScene(Math.min(SCENES.length - 1, state.currentSceneIdx + 1), state.isPlaying);
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        jumpToScene(Math.max(0, state.currentSceneIdx - 1), state.isPlaying);
+      }
+    });
+
+    // Initial render
+    renderChapterButtons();
+    renderAtTime(0, false);
+    updatePlayUI();
+  </script>
+</body>
+</html>
