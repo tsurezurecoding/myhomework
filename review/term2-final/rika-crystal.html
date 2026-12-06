@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>中1理科：再結晶＆ろ過 動く動画解説</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --orange: #ea580c;
+      --orange-soft: #fff7ed;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 65%, #0284c7 100%);
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .back-link {
+      color: #e0f2fe;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    h1 { font-size: 1.15rem; font-weight: 800; }
+    .sub { font-size: 0.78rem; opacity: 0.9; }
+    .voice-btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+    }
+    .voice-btn.active { background: #f97316; color: #fff; }
+
+    .container {
+      max-width: 980px;
+      margin: 16px auto 0;
+      padding: 0 12px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--blue);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-title { font-size: 1.08rem; font-weight: 800; }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-rose { background: var(--rose-soft); color: var(--rose); }
+    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
+
+    /* Video Stage */
+    .stage-box {
+      background: #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      color: #f8fafc;
+    }
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .stage-visual {
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 14px;
+    }
+    .sync-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 740px) {
+      .sync-grid { grid-template-columns: 1fr; }
+    }
+    .sub-caption {
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      border-top: 1px solid #334155;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      background: #0f172a;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-play { background: #2563eb; color: #fff; }
+    .btn-play.playing { background: #f97316; }
+    .btn-ghost { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dot.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+    /* Beakers */
+    .beakers-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .beaker-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .beaker-card h4 { font-size: 0.86rem; margin-bottom: 4px; }
+    .stat-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .stat-clear { background: var(--emerald-soft); color: var(--emerald); }
+    .stat-crystal { background: var(--rose-soft); color: var(--rose); }
+
+    .temp-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+    .temp-strip input[type="range"] { flex: 1; min-width: 150px; }
+    .temp-readout {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #1d4ed8;
+      min-width: 72px;
+    }
+
+    /* Micro canvas */
+    .micro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 680px) {
+      .micro-grid { grid-template-columns: 1fr; }
+    }
+    .micro-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .micro-card h4 { font-size: 0.9rem; margin-bottom: 6px; }
+    canvas.sim-canvas {
+      width: 100%;
+      max-width: 360px;
+      height: 220px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Comparison table */
+    table.cmp {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 8px;
+    }
+    table.cmp th, table.cmp td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+    }
+    table.cmp th { background: #f8fafc; font-weight: 800; }
+
+    /* Reference videos */
+    .ref-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .ref-list { grid-template-columns: 1fr; }
+    }
+    .ref-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .ref-link:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .yt-badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .ref-meta { font-size: 0.74rem; color: var(--muted); font-weight: 500; display: block; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="back-link" href="index.html">← 一覧へ</a>
+        <div>
+          <h1>❄️ 再結晶＆ろ過 動く動画解説</h1>
+          <div class="sub">グラフとビーカーを見比べて「なぜ結晶が出る？なぜろ過で分かれる？」を完全理解</div>
+        </div>
+      </div>
+      <button id="voiceToggleBtn" class="voice-btn active" type="button" aria-pressed="true">🔊 音声ON</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="crystalPanel" type="button">❄️ ① 温度を下げて結晶ができる動画</button>
+      <button class="tab-btn" data-tab="filterPanel" type="button">🔬 ② とける／とけない＆ろ過の動画</button>
+    </div>
+
+    <!-- ==================== TAB 1: 再結晶×溶解度曲線 ==================== -->
+    <section id="crystalPanel" class="panel active">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🎬 グラフとビーカー連動：冷やすと結晶が出てくる仕組み</div>
+          <span id="cBadge" class="pill pill-blue">SCENE 1 / 5</span>
+        </div>
+
+        <div class="stage-box">
+          <div class="stage-bar">
+            <span id="cTitle">シーン1：溶解度曲線グラフの見方</span>
+            <span id="cTempTag" style="color:#7dd3fc;">現在 60℃</span>
+          </div>
+
+          <div class="stage-visual">
+            <div class="sync-grid">
+              <!-- SVG Solubility Graph -->
+              <div>
+                <svg id="solSvg" viewBox="0 0 380 265" style="width:100%; max-width:440px; display:block; margin:0 auto; background:#fff; border:1px solid #cbd5e1; border-radius:12px;">
+                  <!-- Grid -->
+                  <g stroke="#e2e8f0" stroke-width="1">
+                    <line x1="52" y1="220" x2="352" y2="220" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="52" y1="25" x2="52" y2="220" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="52" y1="188" x2="352" y2="188"/>
+                    <line x1="52" y1="156" x2="352" y2="156"/>
+                    <line x1="52" y1="124" x2="352" y2="124"/>
+                    <line x1="52" y1="92" x2="352" y2="92"/>
+                    <line x1="52" y1="60" x2="352" y2="60"/>
+                    <line x1="152" y1="25" x2="152" y2="220"/>
+                    <line x1="252" y1="25" x2="252" y2="220"/>
+                    <line x1="352" y1="25" x2="352" y2="220"/>
+                  </g>
+                  <!-- Y labels (0 to 120g, 1.6px per g -> 220 - g*1.6) -->
+                  <g font-size="10" fill="#475569" text-anchor="end">
+                    <text x="46" y="224">0</text>
+                    <text x="46" y="192">20</text>
+                    <text x="46" y="160">40</text>
+                    <text x="46" y="128">60</text>
+                    <text x="46" y="96">80</text>
+                    <text x="46" y="64">100</text>
+                    <text x="46" y="32">120g</text>
+                  </g>
+                  <!-- X labels (0, 20, 40, 60℃ -> 52 + t*5) -->
+                  <g font-size="10" fill="#475569" text-anchor="middle">
+                    <text x="52" y="236">0℃</text>
+                    <text x="152" y="236">20℃</text>
+                    <text x="252" y="236">40℃</text>
+                    <text x="352" y="236">60℃</text>
+                    <text x="202" y="254" font-weight="bold">水の温度 [℃]（水100gにとける限界量）</text>
+                  </g>
+
+                  <!-- 50g target line (y = 220 - 50*1.6 = 140) -->
+                  <line x1="52" y1="140" x2="352" y2="140" stroke="#f97316" stroke-width="2" stroke-dasharray="6,4"/>
+                  <text x="58" y="135" font-size="10" font-weight="bold" fill="#ea580c">入れた量：50g</text>
+
+                  <!-- KNO3 curve: (0,13.3)->198.7, (20,31.6)->169.4, (40,63.9)->117.8, (60,109.2)->45.3 -->
+                  <path d="M52 198.7 Q152 172 252 117.8 T352 45.3" fill="none" stroke="#2563eb" stroke-width="3"/>
+                  <text x="295" y="42" font-size="11" font-weight="bold" fill="#2563eb">硝酸カリウム</text>
+
+                  <!-- NaCl curve: (0,35.7)->162.9, (20,37.8)->159.5, (40,38.4)->158.6, (60,39.0)->157.6 -->
+                  <path d="M52 162.9 L152 159.5 L252 158.6 L352 157.6" fill="none" stroke="#059669" stroke-width="3"/>
+                  <text x="305" y="174" font-size="11" font-weight="bold" fill="#059669">食塩</text>
+
+                  <!-- Moving Temperature Vertical Line -->
+                  <line id="cTempLine" x1="352" y1="25" x2="352" y2="220" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="4,3"/>
+
+                  <!-- Excess crystal bar for KNO3 (shown when 50 > limit) -->
+                  <line id="kno3ExcessBar" x1="352" y1="140" x2="352" y2="140" stroke="#e11d48" stroke-width="7" stroke-linecap="round" opacity="0"/>
+                  <text id="kno3ExcessLabel" x="160" y="156" font-size="11" font-weight="900" fill="#e11d48" opacity="0">結晶 18.4g!</text>
+
+                  <!-- Moving Dots -->
+                  <circle id="cDotKno3" cx="352" cy="45.3" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+                  <circle id="cDotNacl" cx="352" cy="157.6" r="6" fill="#059669" stroke="#fff" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <!-- Animated Beakers (Canvas) -->
+              <div>
+                <div class="beakers-row">
+                  <div class="beaker-card">
+                    <h4 style="color:#1d4ed8;">硝酸カリウム 50g</h4>
+                    <canvas id="kno3Canvas" width="170" height="175" style="width:100%; max-width:170px; height:175px; display:block; margin:0 auto;"></canvas>
+                    <div style="font-size:0.75rem; color:#475569;">限界：<b id="kno3LimText">109.2</b>g</div>
+                    <div id="kno3State" class="stat-badge stat-clear">✨ 全部とけて透明</div>
+                  </div>
+                  <div class="beaker-card">
+                    <h4 style="color:#047857;">食塩 50g</h4>
+                    <canvas id="naclCanvas" width="170" height="175" style="width:100%; max-width:170px; height:175px; display:block; margin:0 auto;"></canvas>
+                    <div style="font-size:0.75rem; color:#475569;">限界：<b id="naclLimText">39.0</b>g</div>
+                    <div id="naclState" class="stat-badge stat-crystal">💎 11.0g とけ残り</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Manual Slider -->
+            <div class="temp-strip">
+              <span style="font-weight:800; font-size:0.84rem;">🌡️ 自分で温度を動かす：</span>
+              <input id="cSlider" type="range" min="10" max="60" step="1" value="60" />
+              <span id="cSliderVal" class="temp-readout">60 ℃</span>
+            </div>
+          </div>
+
+          <div id="cCaption" class="sub-caption">
+            再生ボタンを押すと、60℃から20℃へ冷やしながらグラフとビーカーが連動して動きます！
+          </div>
+
+          <div class="controls">
+            <div class="btn-row">
+              <button id="cPlayBtn" class="btn btn-play" type="button">▶ 動画を自動再生</button>
+              <button id="cPrevBtn" class="btn btn-ghost" type="button">◀ 前へ</button>
+              <button id="cNextBtn" class="btn btn-ghost" type="button">次へ ▶</button>
+            </div>
+            <div id="cDots" class="dots"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;">📌 テストでそのまま出る！取り出し方の見分け方</div>
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>物質</th>
+              <th>溶解度曲線の傾き</th>
+              <th>結晶を取り出すベストな方法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b style="color:#2563eb;">硝酸カリウム・ミョウバン</b></td>
+              <td><b>急な右上がり</b>（温度で大きく変わる）</td>
+              <td><b>温度を下げる（冷やす）</b> → 一気に結晶が出る！</td>
+            </tr>
+            <tr>
+              <td><b style="color:#059669;">食塩（塩化ナトリウム）</b></td>
+              <td><b>ほぼ平ら</b>（温度でほとんど変わらない）</td>
+              <td><b>水を蒸発させる</b>（冷やしても結晶が出ない）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: とける／とけない＆ろ過 ==================== -->
+    <section id="filterPanel" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🎬 ミクロ動画：「とける」と「とけない」＆ ろ過で結果が変わる理由</div>
+          <span id="fBadge" class="pill pill-emerald">SCENE 1 / 4</span>
+        </div>
+
+        <div class="stage-box">
+          <div class="stage-bar">
+            <span id="fTitle">シーン1：「とける」とは？コーヒーシュガー（水溶液）</span>
+            <span id="fModeTag" style="color:#86efac;">ビーカー観察</span>
+          </div>
+
+          <div class="stage-visual">
+            <div class="micro-grid">
+              <div class="micro-card">
+                <h4 style="color:#ea580c;">☕ コーヒーシュガー（水にとける）</h4>
+                <canvas id="sugarCanvas" class="sim-canvas" width="340" height="220"></canvas>
+                <div id="sugarNote" class="stat-badge stat-clear" style="margin-top:8px;">透明・均一・超小さい粒</div>
+              </div>
+              <div class="micro-card">
+                <h4 style="color:#475569;">🥔 デンプン（水にとけない）</h4>
+                <canvas id="starchCanvas" class="sim-canvas" width="340" height="220"></canvas>
+                <div id="starchNote" class="stat-badge stat-crystal" style="margin-top:8px;">白くにごる・大きい粒</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="fCaption" class="sub-caption">
+            再生ボタンを押すと、ビーカー→ろ紙の顕微鏡拡大→蒸発皿の順で粒の動きを動画で解説します！
+          </div>
+
+          <div class="controls">
+            <div class="btn-row">
+              <button id="fPlayBtn" class="btn btn-play" type="button">▶ 動画を自動再生</button>
+              <button id="fPrevBtn" class="btn btn-ghost" type="button">◀ 前へ</button>
+              <button id="fNextBtn" class="btn btn-ghost" type="button">次へ ▶</button>
+            </div>
+            <div id="fDots" class="dots"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;">📌 コーヒーシュガー vs デンプン 完全比較</div>
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>くらべる項目</th>
+              <th>コーヒーシュガー（水溶液）</th>
+              <th>デンプン水（水溶液ではない）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>見た目・時間経過</b></td>
+              <td><b>透明</b>で濃さが均一（しずまない）</td>
+              <td><b>白くにごる</b>（時間がたつと底にしずむ）</td>
+            </tr>
+            <tr>
+              <td><b>粒の大きさ</b></td>
+              <td>ろ紙の穴より<b>ずっと小さい</b></td>
+              <td>ろ紙の穴より<b>大きい</b></td>
+            </tr>
+            <tr>
+              <td><b>ろ過すると？</b></td>
+              <td>粒が<b>ろ紙を通り抜ける</b>（ろ液に入る）</td>
+              <td>粒が<b>ろ紙に残る</b>（ろ液はただの水）</td>
+            </tr>
+            <tr>
+              <td><b>ろ液を蒸発させると？</b></td>
+              <td><b style="color:#ea580c;">固体が残る！</b></td>
+              <td><b>何も残らない！</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 参考動画リンク ==================== -->
+    <section class="card">
+      <div class="card-title" style="margin-bottom:10px;">📺 さらに詳しく見たいときの参考YouTube動画</div>
+      <div class="ref-list">
+        <a class="ref-link" href="https://www.youtube.com/watch?v=hVYGqkkWir0" target="_blank" rel="noopener noreferrer">
+          <span class="yt-badge">YouTube</span>
+          <div>
+            【中1 理科】溶解度曲線と再結晶
+            <span class="ref-meta">映像授業 Try IT（トライイット）</span>
+          </div>
+        </a>
+        <a class="ref-link" href="https://www.youtube.com/watch?v=RN6_VS7Kim8" target="_blank" rel="noopener noreferrer">
+          <span class="yt-badge">YouTube</span>
+          <div>
+            中1理科 水にとけた物質をとり出す②（再結晶）
+            <span class="ref-meta">とある男が授業をしてみた（葉一先生）</span>
+          </div>
+        </a>
+        <a class="ref-link" href="https://www.youtube.com/watch?v=XLSh_oBJmJY" target="_blank" rel="noopener noreferrer">
+          <span class="yt-badge">YouTube</span>
+          <div>
+            砂糖水とデンプン水のろ過・水溶液の性質
+            <span class="ref-meta">映像授業 Try IT（トライイット）</span>
+          </div>
+        </a>
+        <a class="ref-link" href="https://www.youtube.com/watch?v=TpTkpuu5WeY" target="_blank" rel="noopener noreferrer">
+          <span class="yt-badge">YouTube</span>
+          <div>
+            中1理科 水溶液・ろ過の解説授業
+            <span class="ref-meta">とある男が授業をしてみた（葉一先生）</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==================== 共通音声エンジン（iOS Safari対応） ====================
+    let voiceEnabled = true;
+    const narrationAudio = new Audio();
+    narrationAudio.preload = 'auto';
+    let audioToken = 0;
+    const voiceBtn = document.getElementById('voiceToggleBtn');
+
+    function stopAllAudio() {
+      audioToken++;
+      narrationAudio.pause();
+      narrationAudio.onended = null;
+      narrationAudio.onerror = null;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function playNarration(audioPath, fallbackText, onEnd) {
+      stopAllAudio();
+      if (!voiceEnabled) {
+        if (onEnd) onEnd();
+        return;
+      }
+      const token = ++audioToken;
+      let doneCalled = false;
+      const done = () => {
+        if (doneCalled || token !== audioToken) return;
+        doneCalled = true;
+        if (onEnd) onEnd();
+      };
+      narrationAudio.src = audioPath;
+      narrationAudio.onended = done;
+      narrationAudio.onerror = () => {
+        if (token !== audioToken) return;
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(fallbackText);
+          u.lang = 'ja-JP';
+          u.onend = done;
+          u.onerror = done;
+          window.speechSynthesis.speak(u);
+        } else {
+          done();
+        }
+      };
+      const p = narrationAudio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          if (token === audioToken) done();
+        });
+      }
+    }
+
+    voiceBtn.addEventListener('click', () => {
+      voiceEnabled = !voiceEnabled;
+      voiceBtn.classList.toggle('active', voiceEnabled);
+      voiceBtn.setAttribute('aria-pressed', String(voiceEnabled));
+      voiceBtn.textContent = voiceEnabled ? '🔊 音声ON' : '🔇 音声OFF';
+      if (!voiceEnabled) stopAllAudio();
+    });
+
+    // ==================== タブ切り替え ====================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopCrystalAuto();
+        stopFilterAuto();
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ==================== 動画①：再結晶×溶解度曲線 ====================
+    const crystalScenes = [
+      {
+        title: 'シーン1：溶解度曲線グラフの見方',
+        audio: 'audio/crystal/c0.mp3',
+        fromTemp: 60,
+        toTemp: 60,
+        caption: '横軸が水の温度、縦軸が水100gにとける限界量。青い線（硝酸カリウム）は急な右上がり、緑の線（食塩）はほぼ平らです。'
+      },
+      {
+        title: 'シーン2：60℃の水100gに50gずつ入れてみよう',
+        audio: 'audio/crystal/c1.mp3',
+        fromTemp: 60,
+        toTemp: 60,
+        caption: '60℃では硝酸カリウムは109.2gまでとけるので50g全部とけます！食塩は39.0gが限界なので11gとけ残ります。'
+      },
+      {
+        title: 'シーン3：60℃ → 40℃ に冷やしてみよう',
+        audio: 'audio/crystal/c2.mp3',
+        fromTemp: 60,
+        toTemp: 40,
+        caption: '40℃まで冷やしても、硝酸カリウムの限界は63.9g。まだ50gより上にあるので透明なまま、結晶は出ません！'
+      },
+      {
+        title: 'シーン4：40℃ → 20℃ に冷やすと…結晶が出現！',
+        audio: 'audio/crystal/c3.mp3',
+        fromTemp: 40,
+        toTemp: 20,
+        caption: '20℃になると硝酸カリウムの限界は31.6g！はみ出た「50 − 31.6 ＝ 18.4g」がキラキラの結晶として底に出てきます（再結晶）！'
+      },
+      {
+        title: 'シーン5：まとめ（冷やす vs 蒸発させる）',
+        audio: 'audio/crystal/c4.mp3',
+        fromTemp: 20,
+        toTemp: 20,
+        caption: '線が急な硝酸カリウム・ミョウバンは「冷やす」、ほぼ平らな食塩は「水を蒸発させる」のが正解！'
+      }
+    ];
+
+    function getKno3(t) {
+      const u = (t - 20) / 40;
+      return Math.max(13.3, 31.6 + 51.6 * u + 26.0 * u * u);
+    }
+    function getNacl(t) {
+      return 35.7 + ((39.0 - 35.7) * t) / 60;
+    }
+
+    let currentTemp = 60;
+    let targetTemp = 60;
+    let cIdx = 0;
+    let cPlaying = false;
+    let cTimer = null;
+
+    // Falling crystal particles
+    const fallingCrystals = Array.from({ length: 34 }, (_, i) => ({
+      x: 36 + ((i * 29) % 98),
+      y: 48 + ((i * 19) % 100),
+      vy: 0.7 + (i % 4) * 0.35,
+      size: 3 + (i % 3)
+    }));
+
+    function updateGraphAtTemp(t) {
+      const x = 52 + t * 5;
+      const toY = g => 220 - g * 1.6;
+      const kLim = getKno3(t);
+      const nLim = getNacl(t);
+
+      document.getElementById('cTempLine').setAttribute('x1', x);
+      document.getElementById('cTempLine').setAttribute('x2', x);
+      document.getElementById('cDotKno3').setAttribute('cx', x);
+      document.getElementById('cDotKno3').setAttribute('cy', toY(kLim));
+      document.getElementById('cDotNacl').setAttribute('cx', x);
+      document.getElementById('cDotNacl').setAttribute('cy', toY(nLim));
+
+      const kCrystal = Math.max(0, 50 - kLim);
+      const nCrystal = Math.max(0, 50 - nLim);
+
+      const bar = document.getElementById('kno3ExcessBar');
+      const lbl = document.getElementById('kno3ExcessLabel');
+      if (kCrystal > 0.2) {
+        bar.setAttribute('x1', x);
+        bar.setAttribute('x2', x);
+        bar.setAttribute('y1', 140);
+        bar.setAttribute('y2', toY(kLim));
+        bar.setAttribute('opacity', '0.85');
+        lbl.setAttribute('x', Math.min(270, x + 8));
+        lbl.setAttribute('y', (140 + toY(kLim)) / 2 + 4);
+        lbl.textContent = `結晶 ${kCrystal.toFixed(1)}g!`;
+        lbl.setAttribute('opacity', '1');
+      } else {
+        bar.setAttribute('opacity', '0');
+        lbl.setAttribute('opacity', '0');
+      }
+
+      document.getElementById('cTempTag').textContent = `現在 ${Math.round(t)}℃`;
+      document.getElementById('cSlider').value = String(Math.round(t));
+      document.getElementById('cSliderVal').textContent = `${Math.round(t)} ℃`;
+      document.getElementById('kno3LimText').textContent = kLim.toFixed(1);
+      document.getElementById('naclLimText').textContent = nLim.toFixed(1);
+
+      const kState = document.getElementById('kno3State');
+      if (kCrystal > 0.2) {
+        kState.className = 'stat-badge stat-crystal';
+        kState.textContent = `❄️ 結晶 ${kCrystal.toFixed(1)}g 出現！`;
+      } else {
+        kState.className = 'stat-badge stat-clear';
+        kState.textContent = '✨ 全部とけて透明';
+      }
+
+      const nState = document.getElementById('naclState');
+      nState.className = 'stat-badge stat-crystal';
+      nState.textContent = `💎 ${nCrystal.toFixed(1)}g とけ残り`;
+    }
+
+    function drawBeaker(canvasId, crystalGrams, tintColor, isFalling) {
+      const cv = document.getElementById(canvasId);
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+
+      // Liquid
+      ctx.fillStyle = tintColor;
+      ctx.fillRect(30, 52, 110, 108);
+
+      // Falling crystals when KNO3 is precipitating
+      if (crystalGrams > 0.5 && isFalling) {
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#93c5fd';
+        ctx.lineWidth = 1;
+        const count = Math.min(fallingCrystals.length, Math.ceil(crystalGrams * 1.4));
+        for (let i = 0; i < count; i++) {
+          const p = fallingCrystals[i];
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y - p.size);
+          ctx.lineTo(p.x + p.size, p.y);
+          ctx.lineTo(p.x, p.y + p.size);
+          ctx.lineTo(p.x - p.size, p.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      // Pile of crystals at bottom
+      if (crystalGrams > 0.2) {
+        const pileH = Math.min(44, 6 + crystalGrams * 1.45);
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#60a5fa';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(32, 159);
+        ctx.quadraticCurveTo(85, 159 - pileH * 1.6, 138, 159);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Sparkle label
+        ctx.fillStyle = '#e11d48';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${crystalGrams.toFixed(1)}g`, 85, 155 - Math.min(20, pileH * 0.45));
+      }
+
+      // Beaker glass outline
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(26, 26);
+      ctx.lineTo(30, 32);
+      ctx.lineTo(30, 160);
+      ctx.lineTo(140, 160);
+      ctx.lineTo(140, 26);
+      ctx.stroke();
+
+      // Thermometer on right
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(150, 26, 10, 122);
+      ctx.strokeRect(150, 26, 10, 122);
+      const mercuryH = 20 + (currentTemp / 60) * 95;
+      ctx.fillStyle = currentTemp <= 25 ? '#2563eb' : '#ef4444';
+      ctx.fillRect(152, 148 - mercuryH, 6, mercuryH);
+      ctx.beginPath();
+      ctx.arc(155, 152, 8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function renderCrystalDots() {
+      const wrap = document.getElementById('cDots');
+      wrap.innerHTML = '';
+      crystalScenes.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot' + (i === cIdx ? ' active' : '');
+        b.textContent = i + 1;
+        b.addEventListener('click', () => {
+          stopCrystalAuto();
+          showCrystalScene(i, voiceEnabled);
+        });
+        wrap.appendChild(b);
+      });
+    }
+
+    function showCrystalScene(idx, speak) {
+      cIdx = idx;
+      const s = crystalScenes[idx];
+      document.getElementById('cBadge').textContent = `SCENE ${idx + 1} / ${crystalScenes.length}`;
+      document.getElementById('cTitle').textContent = s.title;
+      document.getElementById('cCaption').textContent = s.caption;
+      currentTemp = s.fromTemp;
+      targetTemp = s.toTemp;
+      updateGraphAtTemp(currentTemp);
+      renderCrystalDots();
+      if (speak) {
+        playNarration(s.audio, s.caption);
+      }
+    }
+
+    function stopCrystalAuto() {
+      cPlaying = false;
+      const btn = document.getElementById('cPlayBtn');
+      btn.textContent = '▶ 動画を自動再生';
+      btn.classList.remove('playing');
+      if (cTimer) clearTimeout(cTimer);
+      stopAllAudio();
+    }
+
+    function runCrystalLoop() {
+      if (!cPlaying) return;
+      showCrystalScene(cIdx, false);
+      const s = crystalScenes[cIdx];
+      const goNext = () => {
+        if (!cPlaying) return;
+        if (cIdx < crystalScenes.length - 1) {
+          cIdx++;
+          runCrystalLoop();
+        } else {
+          stopCrystalAuto();
+        }
+      };
+      if (voiceEnabled) {
+        playNarration(s.audio, s.caption, () => {
+          cTimer = setTimeout(goNext, 800);
+        });
+      } else {
+        cTimer = setTimeout(goNext, 5500);
+      }
+    }
+
+    document.getElementById('cPlayBtn').addEventListener('click', () => {
+      if (cPlaying) {
+        stopCrystalAuto();
+      } else {
+        stopFilterAuto();
+        if (cIdx >= crystalScenes.length - 1) cIdx = 0;
+        cPlaying = true;
+        const btn = document.getElementById('cPlayBtn');
+        btn.textContent = '⏸ 一時停止';
+        btn.classList.add('playing');
+        runCrystalLoop();
+      }
+    });
+    document.getElementById('cPrevBtn').addEventListener('click', () => {
+      stopCrystalAuto();
+      showCrystalScene(Math.max(0, cIdx - 1), voiceEnabled);
+    });
+    document.getElementById('cNextBtn').addEventListener('click', () => {
+      stopCrystalAuto();
+      showCrystalScene(Math.min(crystalScenes.length - 1, cIdx + 1), voiceEnabled);
+    });
+    document.getElementById('cSlider').addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      currentTemp = val;
+      targetTemp = val;
+      updateGraphAtTemp(val);
+    });
+
+    // ==================== 動画②：とける／とけない＆ろ過 ====================
+    const filterScenes = [
+      {
+        title: 'シーン1：「とける」とは？コーヒーシュガー（水溶液）',
+        modeTag: 'ビーカー観察',
+        mode: 'beaker',
+        audio: 'audio/filtration/f0.mp3',
+        sugarNote: '✨ 透明・均一・目に見えない超小さい粒',
+        starchNote: '待機中（次のシーンで比較）',
+        caption: '水にとけると、目に見えないほど超小さな粒になって水全体に均一に広がります。透き通っていて底にたまりません（水溶液）。'
+      },
+      {
+        title: 'シーン2：「とけない」とは？デンプン水',
+        modeTag: 'ビーカー比較',
+        mode: 'beaker_sink',
+        audio: 'audio/filtration/f1.mp3',
+        sugarNote: '✨ 時間がたっても透明で均一',
+        starchNote: '☁️ 白くにごり、大きな粒が底にしずむ',
+        caption: 'デンプンは粒が大きいまま水の中に浮くため白くにごり、時間がたつと底にしずみます。これは水溶液ではありません。'
+      },
+      {
+        title: 'シーン3：ろ紙の顕微鏡ズーム！なぜろ過で差がつく？',
+        modeTag: 'ろ紙ミクロ拡大',
+        mode: 'filter',
+        audio: 'audio/filtration/f2.mp3',
+        sugarNote: '⬇ 網目より小さい粒 → スルスル通り抜ける！',
+        starchNote: '🛑 網目より大きい粒 → ろ紙に引っかかる！',
+        caption: 'ろ紙の網目より小さいコーヒーシュガーの粒は通り抜け、網目より大きいデンプンの粒はろ紙に引っかかって残ります！'
+      },
+      {
+        title: 'シーン4：ろ液を蒸発皿で熱するとどうなる？',
+        modeTag: '蒸発テスト',
+        mode: 'evaporate',
+        audio: 'audio/filtration/f3.mp3',
+        sugarNote: '🔥 水が消えると固体が残る！',
+        starchNote: '💧 ただの水なので何も残らない！',
+        caption: 'コーヒーシュガーのろ液には粒が通っているので蒸発させると固体が残ります。デンプンのろ液は何も残りません！'
+      }
+    ];
+
+    let fIdx = 0;
+    let fPlaying = false;
+    let fTimer = null;
+    let animTick = 0;
+
+    const sugarDots = Array.from({ length: 36 }, (_, i) => ({
+      x: 55 + ((i * 37) % 230),
+      y: 25 + ((i * 29) % 165),
+      vx: ((i % 3) - 1) * 0.45 + 0.2,
+      vy: 0.6 + (i % 4) * 0.35
+    }));
+    const starchDots = Array.from({ length: 18 }, (_, i) => ({
+      x: 65 + ((i * 43) % 210),
+      y: 22 + ((i * 23) % 65),
+      r: 7 + (i % 3) * 1.5,
+      vy: 0.45 + (i % 3) * 0.25
+    }));
+
+    function drawMicroScene(mode) {
+      const sCv = document.getElementById('sugarCanvas');
+      const tCv = document.getElementById('starchCanvas');
+      const sCtx = sCv.getContext('2d');
+      const tCtx = tCv.getContext('2d');
+      sCtx.clearRect(0, 0, 340, 220);
+      tCtx.clearRect(0, 0, 340, 220);
+
+      if (mode === 'beaker' || mode === 'beaker_sink') {
+        // Sugar beaker (clear amber tint, tiny uniform floating particles)
+        sCtx.fillStyle = 'rgba(251, 146, 60, 0.16)';
+        sCtx.fillRect(50, 35, 240, 165);
+        sCtx.strokeStyle = '#334155';
+        sCtx.lineWidth = 3;
+        sCtx.strokeRect(50, 35, 240, 165);
+        sCtx.fillStyle = '#ea580c';
+        sugarDots.forEach((d, i) => {
+          const px = 60 + ((d.x + Math.sin(animTick * 0.04 + i) * 10) % 220);
+          const py = 45 + ((d.y + Math.cos(animTick * 0.03 + i) * 8) % 145);
+          sCtx.beginPath();
+          sCtx.arc(px, py, 2.3, 0, Math.PI * 2);
+          sCtx.fill();
+        });
+        sCtx.fillStyle = '#9a3412';
+        sCtx.font = 'bold 12px sans-serif';
+        sCtx.fillText('超小さな粒が均一に広がって透明！', 72, 24);
+
+        // Starch beaker (cloudy white, big particles sinking)
+        tCtx.fillStyle = 'rgba(203, 213, 225, 0.62)';
+        tCtx.fillRect(50, 35, 240, 165);
+        tCtx.strokeStyle = '#334155';
+        tCtx.lineWidth = 3;
+        tCtx.strokeRect(50, 35, 240, 165);
+        tCtx.fillStyle = '#ffffff';
+        tCtx.strokeStyle = '#64748b';
+        tCtx.lineWidth = 1.5;
+        const sinkShift = mode === 'beaker_sink' ? Math.min(88, (animTick % 160) * 0.65) : 15;
+        starchDots.forEach((d, i) => {
+          const py = Math.min(188 - d.r, 50 + (i * 11) % 75 + sinkShift);
+          tCtx.beginPath();
+          tCtx.arc(d.x, py, d.r, 0, Math.PI * 2);
+          tCtx.fill();
+          tCtx.stroke();
+        });
+        tCtx.fillStyle = '#334155';
+        tCtx.font = 'bold 12px sans-serif';
+        tCtx.fillText(mode === 'beaker_sink' ? '大きな粒がにごって底にしずむ！' : '大きな粒が水の中に浮いている', 74, 24);
+      } else if (mode === 'filter') {
+        const drawMesh = (ctx) => {
+          // Water flow background
+          ctx.fillStyle = 'rgba(186, 230, 253, 0.35)';
+          ctx.fillRect(20, 15, 300, 190);
+          // Filter paper mesh bar at y=108
+          ctx.fillStyle = '#fef3c7';
+          ctx.fillRect(20, 102, 300, 18);
+          ctx.fillStyle = '#b45309';
+          for (let x = 26; x < 310; x += 28) {
+            ctx.fillRect(x, 102, 16, 18);
+          }
+          ctx.fillStyle = '#78350f';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.fillText('← ろ紙の網目（穴の幅：小） →', 86, 96);
+        };
+
+        // Sugar passes through holes!
+        drawMesh(sCtx);
+        sCtx.fillStyle = '#ea580c';
+        sugarDots.forEach((d, i) => {
+          const lane = 20 + ((i % 10) * 28) + 25;
+          const py = 20 + ((d.y + animTick * (1.2 + (i % 3) * 0.3)) % 180);
+          sCtx.beginPath();
+          sCtx.arc(lane, py, 2.5, 0, Math.PI * 2);
+          sCtx.fill();
+        });
+        sCtx.fillStyle = '#047857';
+        sCtx.font = 'bold 12px sans-serif';
+        sCtx.fillText('粒が穴より小さくスルスル通過！', 72, 212);
+
+        // Starch blocked on top!
+        drawMesh(tCtx);
+        tCtx.fillStyle = '#ffffff';
+        tCtx.strokeStyle = '#475569';
+        tCtx.lineWidth = 1.6;
+        starchDots.forEach((d, i) => {
+          const py = Math.min(93 - d.r * 0.3, 25 + ((d.y + animTick * 0.7) % 85));
+          tCtx.beginPath();
+          tCtx.arc(d.x, py, d.r, 0, Math.PI * 2);
+          tCtx.fill();
+          tCtx.stroke();
+        });
+        tCtx.fillStyle = '#e11d48';
+        tCtx.font = 'bold 12px sans-serif';
+        tCtx.fillText('粒が穴より大きくろ紙の上でストップ！', 55, 212);
+      } else if (mode === 'evaporate') {
+        const drawDish = (ctx, hasResidue) => {
+          // Steam waves
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.75)';
+          ctx.lineWidth = 2;
+          for (let i = 0; i < 4; i++) {
+            const sx = 105 + i * 42;
+            const offset = (animTick * 0.8 + i * 18) % 50;
+            ctx.beginPath();
+            ctx.moveTo(sx, 115 - offset);
+            ctx.quadraticCurveTo(sx + 8, 95 - offset, sx, 75 - offset);
+            ctx.stroke();
+          }
+          // Dish
+          ctx.fillStyle = '#f8fafc';
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(170, 115, 76, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          if (hasResidue) {
+            ctx.fillStyle = '#fb923c';
+            for (let i = 0; i < 24; i++) {
+              ctx.beginPath();
+              ctx.arc(125 + (i * 19) % 90, 164 + (i % 5) * 3.5, 3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.fillStyle = '#c2410c';
+            ctx.font = 'bold 13px sans-serif';
+            ctx.fillText('固体（砂糖）が残った！', 95, 210);
+          } else {
+            ctx.fillStyle = '#0284c7';
+            ctx.font = 'bold 13px sans-serif';
+            ctx.fillText('水だけ蒸発して何も残らない！', 78, 210);
+          }
+        };
+        drawDish(sCtx, true);
+        drawDish(tCtx, false);
+      }
+    }
+
+    function renderFilterDots() {
+      const wrap = document.getElementById('fDots');
+      wrap.innerHTML = '';
+      filterScenes.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot' + (i === fIdx ? ' active' : '');
+        b.textContent = i + 1;
+        b.addEventListener('click', () => {
+          stopFilterAuto();
+          showFilterScene(i, voiceEnabled);
+        });
+        wrap.appendChild(b);
+      });
+    }
+
+    function showFilterScene(idx, speak) {
+      fIdx = idx;
+      const s = filterScenes[idx];
+      document.getElementById('fBadge').textContent = `SCENE ${idx + 1} / ${filterScenes.length}`;
+      document.getElementById('fTitle').textContent = s.title;
+      document.getElementById('fModeTag').textContent = s.modeTag;
+      document.getElementById('fCaption').textContent = s.caption;
+      document.getElementById('sugarNote').textContent = s.sugarNote;
+      document.getElementById('starchNote').textContent = s.starchNote;
+      renderFilterDots();
+      if (speak) {
+        playNarration(s.audio, s.caption);
+      }
+    }
+
+    function stopFilterAuto() {
+      fPlaying = false;
+      const btn = document.getElementById('fPlayBtn');
+      btn.textContent = '▶ 動画を自動再生';
+      btn.classList.remove('playing');
+      if (fTimer) clearTimeout(fTimer);
+      stopAllAudio();
+    }
+
+    function runFilterLoop() {
+      if (!fPlaying) return;
+      showFilterScene(fIdx, false);
+      const s = filterScenes[fIdx];
+      const goNext = () => {
+        if (!fPlaying) return;
+        if (fIdx < filterScenes.length - 1) {
+          fIdx++;
+          runFilterLoop();
+        } else {
+          stopFilterAuto();
+        }
+      };
+      if (voiceEnabled) {
+        playNarration(s.audio, s.caption, () => {
+          fTimer = setTimeout(goNext, 800);
+        });
+      } else {
+        fTimer = setTimeout(goNext, 5500);
+      }
+    }
+
+    document.getElementById('fPlayBtn').addEventListener('click', () => {
+      if (fPlaying) {
+        stopFilterAuto();
+      } else {
+        stopCrystalAuto();
+        if (fIdx >= filterScenes.length - 1) fIdx = 0;
+        fPlaying = true;
+        const btn = document.getElementById('fPlayBtn');
+        btn.textContent = '⏸ 一時停止';
+        btn.classList.add('playing');
+        runFilterLoop();
+      }
+    });
+    document.getElementById('fPrevBtn').addEventListener('click', () => {
+      stopFilterAuto();
+      showFilterScene(Math.max(0, fIdx - 1), voiceEnabled);
+    });
+    document.getElementById('fNextBtn').addEventListener('click', () => {
+      stopFilterAuto();
+      showFilterScene(Math.min(filterScenes.length - 1, fIdx + 1), voiceEnabled);
+    });
+
+    // ==================== 共通アニメーションループ ====================
+    function loop() {
+      animTick++;
+      // Smoothly move temperature toward targetTemp during crystal video
+      if (Math.abs(currentTemp - targetTemp) > 0.08) {
+        currentTemp += (targetTemp - currentTemp) * 0.015;
+        updateGraphAtTemp(currentTemp);
+      }
+      // Update falling crystals
+      fallingCrystals.forEach(p => {
+        p.y += p.vy;
+        if (p.y > 152) p.y = 54;
+      });
+      const kCrystal = Math.max(0, 50 - getKno3(currentTemp));
+      const nCrystal = Math.max(0, 50 - getNacl(currentTemp));
+      drawBeaker('kno3Canvas', kCrystal, 'rgba(56, 189, 248, 0.35)', true);
+      drawBeaker('naclCanvas', nCrystal, 'rgba(52, 211, 153, 0.32)', false);
+
+      drawMicroScene(filterScenes[fIdx].mode);
+      requestAnimationFrame(loop);
+    }
+
+    showCrystalScene(0, false);
+    showFilterScene(0, false);
+    loop();
+  </script>
+</body>
+</html>

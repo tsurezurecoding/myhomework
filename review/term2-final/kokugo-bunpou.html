@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>中1国語文法：品詞・体言と用言・活用形の名前 解説動画</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+    header {
+      background: linear-gradient(135deg, #312e81 0%, #6d28d9 65%, #be185d 100%);
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(49, 46, 129, 0.28);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .back-link {
+      color: #ede9fe;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    h1 { font-size: 1.12rem; font-weight: 800; }
+    .sub { font-size: 0.78rem; opacity: 0.9; }
+    .voice-btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      background: #fff;
+      color: #5b21b6;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .voice-btn.active { background: #f59e0b; color: #0f172a; }
+
+    .container {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 12px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .card-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 12px; }
+
+    /* Video Player */
+    .stage {
+      background: #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      color: #fff;
+    }
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #1e293b;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+    .stage-body {
+      background: #fcfbf7;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: var(--ink);
+      padding: 18px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .caption {
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      border-top: 1px solid #334155;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      background: #0f172a;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-play { background: #7c3aed; color: #fff; }
+    .btn-play.playing { background: #e11d48; }
+    .btn-ghost { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dot.active { background: #a78bfa; color: #0f172a; border-color: #a78bfa; }
+
+    /* Visual cards inside stage */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 680px) {
+      .grid2, .grid3 { grid-template-columns: 1fr; }
+    }
+    .box {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .box-head {
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .c-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; }
+    .c-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid #fecdd3; }
+    .c-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #a7f3d0; }
+    .c-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+    .c-violet { background: var(--violet-soft); color: var(--violet); border: 1px solid #ddd6fe; }
+
+    /* Table */
+    table.k-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    table.k-table th, table.k-table td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+    }
+    table.k-table th { background: #f8fafc; font-weight: 800; }
+
+    /* Quiz */
+    .quiz-q {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .quiz-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .opt-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .opt-btn.ok { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .opt-btn.ng { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+    .quiz-fb { margin-top: 6px; font-size: 0.82rem; font-weight: 700; }
+
+    .ref-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .ref-list { grid-template-columns: 1fr; } }
+    .ref-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .ref-link:hover { border-color: var(--violet); background: var(--violet-soft); }
+    .yt-badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .ref-meta { font-size: 0.74rem; color: var(--muted); font-weight: 500; display: block; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="back-link" href="index.html">← 一覧へ</a>
+        <div>
+          <h1>🧩 国語文法：品詞・体言と用言・活用形の名前</h1>
+          <div class="sub">漢字の意味がわかれば、10品詞も6つの活用形も丸暗記いらず！</div>
+        </div>
+      </div>
+      <button id="voiceToggleBtn" class="voice-btn active" type="button" aria-pressed="true">🔊 音声ON</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Video Player -->
+    <section class="card">
+      <div class="stage">
+        <div class="stage-top">
+          <span id="bTitle">シーン1：ぜんぶで10個！品詞の全体マップ</span>
+          <span id="bBadge" style="color:#c4b5fd;">SCENE 1 / 5</span>
+        </div>
+
+        <div id="bBody" class="stage-body"></div>
+
+        <div id="bCaption" class="caption">
+          再生ボタンを押すと、10品詞→体言と用言の意味→6つの活用形の名前の由来を順番に解説します！
+        </div>
+
+        <div class="controls">
+          <div class="btn-row">
+            <button id="bPlayBtn" class="btn btn-play" type="button">▶ 解説動画を再生</button>
+            <button id="bPrevBtn" class="btn btn-ghost" type="button">◀ 前へ</button>
+            <button id="bNextBtn" class="btn btn-ghost" type="button">次へ ▶</button>
+          </div>
+          <div id="bDots" class="dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6活用形 一覧表 -->
+    <section class="card">
+      <div class="card-title">📋 活用形6つの「名前の意味」と「後ろに続く言葉」まとめ</div>
+      <table class="k-table">
+        <thead>
+          <tr>
+            <th>活用形</th>
+            <th>漢字の意味（なぜこの名前？）</th>
+            <th>後ろに続く言葉</th>
+            <th>形容詞の例（寒い）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b style="color:#e11d48;">未然形</b></td>
+            <td><b>未</b>だ<b>然</b>らず＝まだそうならない</td>
+            <td><b>ない / う</b></td>
+            <td>寒<b>かろ</b>（＋う）</td>
+          </tr>
+          <tr>
+            <td><b style="color:#2563eb;">連用形</b></td>
+            <td><b>用言</b>（動き・様子）に<b>連</b>なる</td>
+            <td><b>ます / て / た</b></td>
+            <td>寒<b>く</b>（＋ない）・寒<b>かっ</b>（＋た）</td>
+          </tr>
+          <tr>
+            <td><b style="color:#059669;">終止形</b></td>
+            <td>文を<b>終</b>わりにして<b>止</b>める</td>
+            <td><b>。（句点）</b></td>
+            <td>寒<b>い</b>（＋。）</td>
+          </tr>
+          <tr>
+            <td><b style="color:#7c3aed;">連体形</b></td>
+            <td><b>体言</b>（名詞）に<b>連</b>なる</td>
+            <td><b>とき / こと / 日</b></td>
+            <td>寒<b>い</b>（＋日）</td>
+          </tr>
+          <tr>
+            <td><b style="color:#d97706;">仮定形</b></td>
+            <td><b>仮</b>にもし〜ならば、と条件を<b>定</b>める</td>
+            <td><b>ば</b></td>
+            <td>寒<b>けれ</b>（＋ば）</td>
+          </tr>
+          <tr>
+            <td><b style="color:#475569;">命令形</b></td>
+            <td>相手に<b>命令</b>する</td>
+            <td><b>！（言い切り）</b></td>
+            <td>（形容詞にはなし／動詞：走<b>れ</b>！）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ミニ確認クイズ -->
+    <section class="card">
+      <div class="card-title">🎯 30秒チェック！活用形・体言用言ミニクイズ</div>
+      <div id="quizWrap"></div>
+    </section>
+
+    <!-- 参考動画リンク -->
+    <section class="card">
+      <div class="card-title">📺 文法の参考YouTube動画</div>
+      <div class="ref-list">
+        <a class="ref-link" href="https://www.youtube.com/watch?v=x_91HECbFkE" target="_blank" rel="noopener noreferrer">
+          <span class="yt-badge">YouTube</span>
+          <div>
+            【国語】文法－13 品詞の分類①
+            <span class="ref-meta">とある男が授業をしてみた（葉一先生）</span>
+          </div>
+        </a>
+        <a class="ref-link" href="https://www.youtube.com/watch?v=1yzA9FbbpbM" target="_blank" rel="noopener noreferrer">
+          <span class="yt-badge">YouTube</span>
+          <div>
+            【中学国語】体言と用言・品詞の見分け方
+            <span class="ref-meta">映像授業（eboard / 解説授業）</span>
+          </div>
+        </a>
+        <a class="ref-link" href="https://www.youtube.com/watch?v=A4EnxTFuVBQ" target="_blank" rel="noopener noreferrer">
+          <span class="yt-badge">YouTube</span>
+          <div>
+            【国語】文法－27 活用の仕組み①
+            <span class="ref-meta">とある男が授業をしてみた（葉一先生）</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let voiceEnabled = true;
+    const narrationAudio = new Audio();
+    narrationAudio.preload = 'auto';
+    let audioToken = 0;
+    const voiceBtn = document.getElementById('voiceToggleBtn');
+
+    function stopAllAudio() {
+      audioToken++;
+      narrationAudio.pause();
+      narrationAudio.onended = null;
+      narrationAudio.onerror = null;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function playNarration(path, fallback, onEnd) {
+      stopAllAudio();
+      if (!voiceEnabled) {
+        if (onEnd) onEnd();
+        return;
+      }
+      const token = ++audioToken;
+      let doneCalled = false;
+      const done = () => {
+        if (doneCalled || token !== audioToken) return;
+        doneCalled = true;
+        if (onEnd) onEnd();
+      };
+      narrationAudio.src = path;
+      narrationAudio.onended = done;
+      narrationAudio.onerror = () => {
+        if (token !== audioToken) return;
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(fallback);
+          u.lang = 'ja-JP';
+          u.onend = done;
+          u.onerror = done;
+          window.speechSynthesis.speak(u);
+        } else {
+          done();
+        }
+      };
+      const p = narrationAudio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => { if (token === audioToken) done(); });
+      }
+    }
+
+    voiceBtn.addEventListener('click', () => {
+      voiceEnabled = !voiceEnabled;
+      voiceBtn.classList.toggle('active', voiceEnabled);
+      voiceBtn.setAttribute('aria-pressed', String(voiceEnabled));
+      voiceBtn.textContent = voiceEnabled ? '🔊 音声ON' : '🔇 音声OFF';
+      if (!voiceEnabled) stopAllAudio();
+    });
+
+    const scenes = [
+      {
+        title: 'シーン1：ぜんぶで10個！品詞の全体マップ',
+        audio: 'audio/bunpou/b0.mp3',
+        caption: '日本語の単語は「自立語／付属語」×「活用あり／なし」の4ブロックに分けると、10品詞すべてが一目で整理できます！',
+        html: `
+          <div class="grid2">
+            <div class="box">
+              <span class="box-head c-blue">① 自立語（それだけで意味がわかる）</span>
+              <p style="font-size:0.8rem; font-weight:800; color:#e11d48; margin-top:4px;">▼ 活用あり（形が変わる）＝ 用言！</p>
+              <div class="chip-wrap">
+                <span class="chip c-rose">動詞</span>
+                <span class="chip c-rose">形容詞</span>
+                <span class="chip c-rose">形容動詞</span>
+              </div>
+              <p style="font-size:0.8rem; font-weight:800; color:#2563eb; margin-top:10px;">▼ 活用なし（形が変わらない）</p>
+              <div class="chip-wrap">
+                <span class="chip c-blue">名詞（＝体言）</span>
+                <span class="chip c-emerald">副詞</span>
+                <span class="chip c-emerald">連体詞</span>
+                <span class="chip c-amber">接続詞</span>
+                <span class="chip c-amber">感動詞</span>
+              </div>
+            </div>
+            <div class="box">
+              <span class="box-head c-violet">② 付属語（自立語にくっついて助ける）</span>
+              <p style="font-size:0.8rem; font-weight:800; color:#7c3aed; margin-top:4px;">▼ 活用あり（形が変わる）</p>
+              <div class="chip-wrap">
+                <span class="chip c-violet">助動詞（〜ない・〜た・〜う）</span>
+              </div>
+              <p style="font-size:0.8rem; font-weight:800; color:#475569; margin-top:10px;">▼ 活用なし（形が変わらない）</p>
+              <div class="chip-wrap">
+                <span class="chip c-amber">助詞（は・が・を・に・ば）</span>
+              </div>
+              <div style="margin-top:12px; padding:8px 10px; border-radius:8px; background:#f8fafc; font-size:0.8rem;">
+                合計：自立語 <b>8個</b> ＋ 付属語 <b>2個</b> ＝ <b>10品詞！</b>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: 'シーン2：なぜ「体言」と「用言」と呼ぶの？',
+        audio: 'audio/bunpou/b1.mp3',
+        caption: '体言の「体」＝からだ（軸・本体で形が変わらない名詞）。用言の「用」＝はたらき（動き・様子で形が変わる3つ）！',
+        html: `
+          <div class="grid2">
+            <div class="box" style="border-top:4px solid #2563eb;">
+              <span class="box-head c-blue">体言（たいげん）＝ 名詞</span>
+              <p style="font-size:0.95rem; font-weight:900; margin:6px 0;">「体」＝ からだ・本体・軸</p>
+              <p style="font-size:0.84rem; color:#334155;">
+                「学校」「リンゴ」「走る<u>こと</u>」など、文の主役や軸になる言葉。<br>
+                <b>本体なので形が変わらない（活用しない）！</b>
+              </p>
+            </div>
+            <div class="box" style="border-top:4px solid #e11d48;">
+              <span class="box-head c-rose">用言（ようげん）＝ 動詞・形容詞・形容動詞</span>
+              <p style="font-size:0.95rem; font-weight:900; margin:6px 0;">「用」＝ はたらき・動き・作用</p>
+              <p style="font-size:0.84rem; color:#334155;">
+                「走る」「白い」「静かだ」など、動きや様子をあらわす言葉。<br>
+                <b>後ろの言葉に合わせて形が変わる（活用する）！</b>
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: 'シーン3：活用形の名前①「未然形」の意味',
+        audio: 'audio/bunpou/b2.mp3',
+        caption: '未然形は「未だ然らず（まだそうならない）」が語源！だから否定の「ない」や推量の「う」に続く形になります。',
+        html: `
+          <div class="box" style="border-left:5px solid #e11d48;">
+            <span class="box-head c-rose">① 未然形（みぜんけい）</span>
+            <p style="font-size:1.05rem; font-weight:900; margin:6px 0;">漢字の意味：「未」だ「然」らず ＝ <u>まだそうならない！</u></p>
+            <div class="grid2" style="margin-top:10px;">
+              <div style="background:#fff1f2; padding:10px; border-radius:10px; font-size:0.86rem;">
+                <b>動詞の例：</b>まだ走らない → 走<b style="color:#e11d48;">ら</b> ＋ <b>ない</b>
+              </div>
+              <div style="background:#fff1f2; padding:10px; border-radius:10px; font-size:0.86rem;">
+                <b>形容詞の例：</b>たぶん寒いだろう → 寒<b style="color:#e11d48;">かろ</b> ＋ <b>う</b>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: 'シーン4：活用形の名前②「連用形・終止形・連体形」',
+        audio: 'audio/bunpou/b3.mp3',
+        caption: '「連用形＝用言に連なる」「終止形＝文を終える」「連体形＝体言（名詞）に連なる」！体言と用言がわかれば名前そのまま！',
+        html: `
+          <div class="grid3">
+            <div class="box" style="border-top:4px solid #2563eb;">
+              <span class="box-head c-blue">② 連用形</span>
+              <p style="font-weight:900; font-size:0.9rem;"><u>用言</u>に連なる形</p>
+              <p style="font-size:0.82rem; margin-top:4px;">後ろ：<b>ます・て・た</b><br>例：白<b>く</b>なる / 苦<b>かっ</b>た</p>
+            </div>
+            <div class="box" style="border-top:4px solid #059669;">
+              <span class="box-head c-emerald">③ 終止形</span>
+              <p style="font-weight:900; font-size:0.9rem;">文を<u>終えて止める</u>形</p>
+              <p style="font-size:0.82rem; margin-top:4px;">後ろ：<b>。（句点）</b><br>例：外は寒<b>い</b>。</p>
+            </div>
+            <div class="box" style="border-top:4px solid #7c3aed;">
+              <span class="box-head c-violet">④ 連体形</span>
+              <p style="font-weight:900; font-size:0.9rem;"><u>体言(名詞)</u>に連なる形</p>
+              <p style="font-size:0.82rem; margin-top:4px;">後ろ：<b>とき・こと・日</b><br>例：寒<b>い</b>日 / 走<b>る</b>とき</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: 'シーン5：活用形の名前③「仮定形・命令形」',
+        audio: 'audio/bunpou/b4.mp3',
+        caption: '仮定形は「仮にもし〜ならば（＋ば）」、命令形は「命令する（＋！）」。漢字の意味と後ろの言葉をセットで覚えよう！',
+        html: `
+          <div class="grid2">
+            <div class="box" style="border-top:4px solid #d97706;">
+              <span class="box-head c-amber">⑤ 仮定形（かていけい）</span>
+              <p style="font-weight:900; font-size:0.95rem;"><u>仮に</u>もし〜なら、と条件を言う</p>
+              <p style="font-size:0.85rem; margin-top:6px;">
+                後ろは必ず <b>「ば」</b>！<br>
+                例：もし まぶし<b style="color:#d97706;">けれ</b> ＋ <b>ば</b>
+              </p>
+            </div>
+            <div class="box" style="border-top:4px solid #475569;">
+              <span class="box-head" style="background:#e2e8f0; color:#334155;">⑥ 命令形（めいれいけい）</span>
+              <p style="font-weight:900; font-size:0.95rem;">相手に<u>命令</u>して言い切る</p>
+              <p style="font-size:0.85rem; margin-top:6px;">
+                例：走<b style="color:#0f172a;">れ</b>！ / 見<b style="color:#0f172a;">ろ</b>！<br>
+                （※形容詞には命令形なし）
+              </p>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let idx = 0;
+    let isPlaying = false;
+    let timer = null;
+
+    function renderDots() {
+      const wrap = document.getElementById('bDots');
+      wrap.innerHTML = '';
+      scenes.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot' + (i === idx ? ' active' : '');
+        b.textContent = i + 1;
+        b.addEventListener('click', () => {
+          stopAuto();
+          showScene(i, voiceEnabled);
+        });
+        wrap.appendChild(b);
+      });
+    }
+
+    function showScene(i, speak) {
+      idx = i;
+      const s = scenes[i];
+      document.getElementById('bTitle').textContent = s.title;
+      document.getElementById('bBadge').textContent = `SCENE ${i + 1} / ${scenes.length}`;
+      document.getElementById('bBody').innerHTML = s.html;
+      document.getElementById('bCaption').textContent = s.caption;
+      renderDots();
+      if (speak) {
+        playNarration(s.audio, s.caption);
+      }
+    }
+
+    function stopAuto() {
+      isPlaying = false;
+      const btn = document.getElementById('bPlayBtn');
+      btn.textContent = '▶ 解説動画を再生';
+      btn.classList.remove('playing');
+      if (timer) clearTimeout(timer);
+      stopAllAudio();
+    }
+
+    function runLoop() {
+      if (!isPlaying) return;
+      showScene(idx, false);
+      const s = scenes[idx];
+      const goNext = () => {
+        if (!isPlaying) return;
+        if (idx < scenes.length - 1) {
+          idx++;
+          runLoop();
+        } else {
+          stopAuto();
+        }
+      };
+      if (voiceEnabled) {
+        playNarration(s.audio, s.caption, () => { timer = setTimeout(goNext, 900); });
+      } else {
+        timer = setTimeout(goNext, 6500);
+      }
+    }
+
+    document.getElementById('bPlayBtn').addEventListener('click', () => {
+      if (isPlaying) {
+        stopAuto();
+      } else {
+        if (idx >= scenes.length - 1) idx = 0;
+        isPlaying = true;
+        const btn = document.getElementById('bPlayBtn');
+        btn.textContent = '⏸ 一時停止';
+        btn.classList.add('playing');
+        runLoop();
+      }
+    });
+    document.getElementById('bPrevBtn').addEventListener('click', () => {
+      stopAuto();
+      showScene(Math.max(0, idx - 1), voiceEnabled);
+    });
+    document.getElementById('bNextBtn').addEventListener('click', () => {
+      stopAuto();
+      showScene(Math.min(scenes.length - 1, idx + 1), voiceEnabled);
+    });
+
+    // ==================== ミニクイズ ====================
+    const quizzes = [
+      {
+        q: 'Q1. 「外は寒かろう」の「寒かろ」は何形？（後ろに「う」が続く）',
+        opts: ['未然形', '連用形', '仮定形'],
+        ans: 0,
+        exp: '「まだそうならない（＋う・ない）」なので未然形！'
+      },
+      {
+        q: 'Q2. 「もし まぶしければ」の「まぶしけれ」は何形？（後ろに「ば」が続く）',
+        opts: ['終止形', '連体形', '仮定形'],
+        ans: 2,
+        exp: '「仮にもし〜ならば（＋ば）」なので仮定形！'
+      },
+      {
+        q: 'Q3. 名詞に連なる形だから「連体形」。では「体言」とは何の品詞のこと？',
+        opts: ['動詞', '名詞', '形容詞'],
+        ans: 1,
+        exp: '体言＝文の本体・軸になり形が変わらない「名詞」のこと！'
+      }
+    ];
+    const qWrap = document.getElementById('quizWrap');
+    quizzes.forEach((item, qi) => {
+      const div = document.createElement('div');
+      div.className = 'quiz-q';
+      div.innerHTML = `<div style="font-weight:800; font-size:0.9rem;">${item.q}</div><div class="quiz-opts"></div><div class="quiz-fb" id="qfb-${qi}"></div>`;
+      const optsEl = div.querySelector('.quiz-opts');
+      item.opts.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          optsEl.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('ok', 'ng'));
+          const fb = document.getElementById(`qfb-${qi}`);
+          if (oi === item.ans) {
+            btn.classList.add('ok');
+            fb.style.color = '#059669';
+            fb.textContent = '⭕ 正解！ ' + item.exp;
+          } else {
+            btn.classList.add('ng');
+            fb.style.color = '#e11d48';
+            fb.textContent = '❌ おしい！ ' + item.exp;
+          }
+        });
+        optsEl.appendChild(btn);
+      });
+      qWrap.appendChild(div);
+    });
+
+    showScene(0, false);
+  </script>
+</body>
+</html>

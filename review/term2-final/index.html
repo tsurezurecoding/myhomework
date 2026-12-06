@@ -9,7 +9,7 @@
     :root {
       --bg: #0f172a;
       --card: #1e293b;
-      --border: rgba(148, 163, 184, 0.2);
+      --border: rgba(148, 163, 184, 0.22);
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -19,16 +19,10 @@
       background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 48px;
+      padding: 24px 16px 52px;
     }
-    .wrap {
-      max-width: 640px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
     .badge {
       display: inline-block;
       padding: 4px 12px;
@@ -40,83 +34,82 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
-    h1 {
-      font-size: 1.5rem;
+    h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.02em; margin-bottom: 6px; }
+    header p { font-size: 0.9rem; color: var(--muted); }
+
+    .sec-title {
+      font-size: 0.88rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      margin-bottom: 6px;
-    }
-    header p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .cards {
+      color: #cbd5e1;
+      margin: 22px 0 10px;
+      padding-left: 4px;
       display: flex;
-      flex-direction: column;
-      gap: 16px;
+      align-items: center;
+      gap: 6px;
     }
+    .cards { display: flex; flex-direction: column; gap: 12px; }
     .card {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 20px;
+      gap: 14px;
+      padding: 16px 18px;
       border-radius: 18px;
       background: var(--card);
       border: 1px solid var(--border);
       text-decoration: none;
       color: var(--text);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
-    .card:active {
-      transform: scale(0.98);
-    }
-    .card.kokugo:hover { border-color: rgba(244, 63, 94, 0.65); }
-    .card.rika:hover { border-color: rgba(59, 130, 246, 0.65); }
+    .card:active { transform: scale(0.985); }
+    .card.rika:hover { border-color: rgba(59, 130, 246, 0.7); }
+    .card.kokugo:hover { border-color: rgba(244, 63, 94, 0.7); }
     .icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 900;
       color: #fff;
       flex-shrink: 0;
     }
-    .kokugo .icon { background: linear-gradient(135deg, #f43f5e, #e11d48); }
-    .rika .icon { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .bg-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .bg-cyan { background: linear-gradient(135deg, #06b6d4, #0284c7); }
+    .bg-rose { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+    .bg-amber { background: linear-gradient(135deg, #f59e0b, #b45309); }
+    .bg-violet { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
     .info { flex: 1; min-width: 0; }
     .info h2 {
-      font-size: 1.1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       margin-bottom: 4px;
-    }
-    .info p {
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .tags {
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
     }
+    .new-pill {
+      font-size: 0.66rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .info p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
     .tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       color: #e2e8f0;
     }
-    .arrow {
-      font-size: 1.25rem;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
+    .arrow { font-size: 1.25rem; color: var(--muted); flex-shrink: 0; }
     .tip {
       margin-top: 24px;
       padding: 14px 16px;
@@ -133,17 +126,77 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge">音声解説つき</div>
+      <div class="badge">音声解説・動くアニメーションつき</div>
       <h1>中1 二学期期末 復習マスター</h1>
-      <p>見たい教科をタップしてスタートしよう！</p>
+      <p>見たいコンテンツをタップしてスタートしよう！</p>
     </header>
 
+    <div class="sec-title">🔬 理科（水溶液・再結晶・ろ過・火山地震）</div>
     <div class="cards">
+      <a class="card rika" href="rika-crystal.html">
+        <div class="icon bg-cyan">❄️</div>
+        <div class="info">
+          <h2>再結晶＆ろ過 動く動画解説 <span class="new-pill">NEW</span></h2>
+          <p>温度を下げて結晶が出てくるビーカー×グラフ連動動画＆コーヒーシュガーとデンプンのろ過ミクロ動画！</p>
+          <div class="tags">
+            <span class="tag">🔊 音声つき動画</span>
+            <span class="tag">グラフ連動</span>
+            <span class="tag">📺 参考YouTubeつき</span>
+          </div>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+
+      <a class="card rika" href="rika.html">
+        <div class="icon bg-blue">理</div>
+        <div class="info">
+          <h2>濃度・溶解度・火山地震マスター</h2>
+          <p>質量パーセント濃度の解説・ビーカー＆溶解度シミュレーター・弱点カード・5問ドリル！</p>
+          <div class="tags">
+            <span class="tag">🔊 音声解説</span>
+            <span class="tag">シミュレーター</span>
+            <span class="tag">5問ドリル</span>
+          </div>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+    </div>
+
+    <div class="sec-title">📖 国語（竹取物語・文法・テスト復習）</div>
+    <div class="cards">
+      <a class="card kokugo" href="kokugo-taketori.html">
+        <div class="icon bg-amber">🎋</div>
+        <div class="info">
+          <h2>竹取物語 イラスト×現代語対比ガイド <span class="new-pill">NEW</span></h2>
+          <p>場面イラストと古文・現代語訳をならべて、主語・係り結び・「しろかね」「けふり」を完全マスター！</p>
+          <div class="tags">
+            <span class="tag">🖼️ イラストつき</span>
+            <span class="tag">🔊 音声解説</span>
+            <span class="tag">📺 参考YouTubeつき</span>
+          </div>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+
+      <a class="card kokugo" href="kokugo-bunpou.html">
+        <div class="icon bg-violet">🧩</div>
+        <div class="info">
+          <h2>文法：品詞・体言と用言・活用形の名前 <span class="new-pill">NEW</span></h2>
+          <p>10品詞の全体像、なぜ「体言・用言」と呼ぶのか、活用形6つの漢字の意味と覚え方を動画解説！</p>
+          <div class="tags">
+            <span class="tag">🔊 音声解説</span>
+            <span class="tag">30秒クイズ</span>
+            <span class="tag">📺 参考YouTubeつき</span>
+          </div>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+
       <a class="card kokugo" href="kokugo.html">
-        <div class="icon">国</div>
+        <div class="icon bg-rose">国</div>
         <div class="info">
           <h2>国語：間違いポイント解説動画</h2>
-          <p>文法（形容詞・接続詞）・説明文・古文（竹取物語）の3つの攻略ポイントを音声つきで復習！</p>
+          <p>文法・説明文（シジュウカラ）・古文の3つの攻略ポイントを全7チャプターで復習！</p>
           <div class="tags">
             <span class="tag">🔊 音声解説</span>
             <span class="tag">全7チャプター</span>
@@ -152,25 +205,11 @@
         </div>
         <div class="arrow">›</div>
       </a>
-
-      <a class="card rika" href="rika.html">
-        <div class="icon">理</div>
-        <div class="info">
-          <h2>理科：濃度・溶解度・火山地震マスター</h2>
-          <p>アニメーション解説・ビーカー＆溶解度シミュレーター・弱点カード・5問ドリル！</p>
-          <div class="tags">
-            <span class="tag">🔊 音声解説</span>
-            <span class="tag">シミュレーター</span>
-            <span class="tag">確認ドリル</span>
-          </div>
-        </div>
-        <div class="arrow">›</div>
-      </a>
     </div>
 
     <div class="tip">
       <strong>💡 iPhone での使い方：</strong><br />
-      消音モード（マナーモード）でもイヤホンまたは音量ボタンで音声が聞けます。Safari の共有ボタン →「ホーム画面に追加」をしておくと、次からアプリみたいにすぐ開けます。
+      消音モードでもイヤホンや音量ボタンで音声が聞けます。Safari の共有ボタン →「ホーム画面に追加」をしておくと、次からアプリみたいにすぐ開けます。
     </div>
   </div>
 </body>

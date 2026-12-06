@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>中1国語：竹取物語 イラスト×現代語対比ガイド</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --border: #e5e0d5;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 56px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #7c2d12 75%, #b45309 100%);
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(30, 27, 75, 0.25);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .back-link {
+      color: #fef3c7;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    h1 { font-size: 1.15rem; font-weight: 800; }
+    .sub { font-size: 0.78rem; opacity: 0.9; }
+    .voice-btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      background: #fff;
+      color: #7c2d12;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .voice-btn.active { background: #f59e0b; color: #1e1b4b; }
+
+    .container {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 12px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(30, 27, 75, 0.05);
+    }
+    .card-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 10px; }
+
+    /* Video-like Story Player */
+    .stage {
+      background: #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      color: #fff;
+    }
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #1e293b;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+    .scene-img-wrap {
+      position: relative;
+      background: #020617;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    .scene-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 6s ease-out;
+    }
+    .scene-img-wrap.zoom img { transform: scale(1.06); }
+    .img-overlay-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(15, 23, 42, 0.84);
+      color: #fde68a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+
+    /* Parallel 古文 vs 現代語訳 */
+    .parallel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 14px;
+      background: #faf7f2;
+      color: var(--ink);
+    }
+    @media (max-width: 680px) {
+      .parallel { grid-template-columns: 1fr; }
+    }
+    .col-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .col-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .lbl-kobun { background: var(--accent-soft); color: var(--accent); }
+    .lbl-modern { background: var(--emerald-soft); color: var(--emerald); }
+    .kobun-text {
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.85;
+    }
+    .modern-text {
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+    .hl-read { background: #ffe4e6; color: #be123c; padding: 0 4px; border-radius: 4px; font-weight: 800; }
+    .hl-kakari { background: #e0e7ff; color: #3730a3; padding: 0 4px; border-radius: 4px; font-weight: 800; }
+    .hl-word { background: #fef3c7; color: #92400e; padding: 0 4px; border-radius: 4px; font-weight: 800; }
+    .subj-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #ede9fe;
+      color: #5b21b6;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+
+    .point-strip {
+      padding: 10px 14px;
+      background: #fffbeb;
+      color: #78350f;
+      border-top: 1px solid #fde68a;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      background: #0f172a;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-play { background: #d97706; color: #fff; }
+    .btn-play.playing { background: #e11d48; }
+    .btn-ghost { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dot.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+
+    /* Gloss cards */
+    .gloss-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .gloss-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fffdf9;
+    }
+    .gloss-item .k { font-weight: 900; font-size: 0.96rem; color: #9a3412; }
+    .gloss-item .m { font-weight: 800; font-size: 0.88rem; color: #047857; margin-top: 2px; }
+    .gloss-item .tip { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .ref-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) { .ref-list { grid-template-columns: 1fr; } }
+    .ref-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #faf7f2;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .ref-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .yt-badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .ref-meta { font-size: 0.74rem; color: var(--muted); font-weight: 500; display: block; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="back-link" href="index.html">← 一覧へ</a>
+        <div>
+          <h1>🎋 竹取物語 イラスト×現代語対比ガイド</h1>
+          <div class="sub">絵と現代語訳をならべて、主語・係り結び・重要古語をスッキリ理解</div>
+        </div>
+      </div>
+      <button id="voiceToggleBtn" class="voice-btn active" type="button" aria-pressed="true">🔊 音声ON</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="stage">
+        <div class="stage-top">
+          <span id="tTitle">場面1：光る竹とかぐや姫の誕生</span>
+          <span id="tBadge" style="color:#fde68a;">SCENE 1 / 4</span>
+        </div>
+
+        <div id="imgWrap" class="scene-img-wrap">
+          <img id="tImg" src="images/taketori_birth.jpg" alt="竹取物語の場面イラスト" />
+          <div id="tImgTag" class="img-overlay-tag">場面①：光る竹の中から小さなかぐや姫</div>
+        </div>
+
+        <div class="parallel">
+          <div class="col-box">
+            <span class="col-label lbl-kobun">📜 古文（原文）</span>
+            <div id="tKobun" class="kobun-text"></div>
+          </div>
+          <div class="col-box">
+            <span class="col-label lbl-modern">💬 現代語訳（主語つき）</span>
+            <div id="tModern" class="modern-text"></div>
+          </div>
+        </div>
+
+        <div id="tPoint" class="point-strip"></div>
+
+        <div class="controls">
+          <div class="btn-row">
+            <button id="tPlayBtn" class="btn btn-play" type="button">▶ 音声つきで再生</button>
+            <button id="tPrevBtn" class="btn btn-ghost" type="button">◀ 前へ</button>
+            <button id="tNextBtn" class="btn btn-ghost" type="button">次へ ▶</button>
+          </div>
+          <div id="tDots" class="dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">📌 テスト直結！読み・係り結び・重要古語まとめ</div>
+      <div class="gloss-grid">
+        <div class="gloss-item">
+          <div class="k">銀 ＝ しろかね</div>
+          <div class="m">濁点なし！</div>
+          <div class="tip">「しろがね」ではなく「しろかね」。テスト超頻出！</div>
+        </div>
+        <div class="gloss-item">
+          <div class="k">煙 ＝ けふり</div>
+          <div class="m">濁点なし！</div>
+          <div class="tip">「けぶり」ではなく「けふり」。歴史的仮名遣いに注意。</div>
+        </div>
+        <div class="gloss-item">
+          <div class="k">いと 〜</div>
+          <div class="m">とても 〜</div>
+          <div class="tip">「いとうつくしうて」＝「とてもかわいらしいようすで」。訳し漏れ注意！</div>
+        </div>
+        <div class="gloss-item">
+          <div class="k">さすがに / いとほし</div>
+          <div class="m">やはり / 気の毒だ</div>
+          <div class="tip">現代の「愛おしい」ではなく「かわいそう・気の毒」が元の意味。</div>
+        </div>
+        <div class="gloss-item">
+          <div class="k">係り結び（なむ〜ける / ぞ〜たる）</div>
+          <div class="m">係助詞「なむ」「ぞ」がポイント</div>
+          <div class="tip">強調の係助詞があると、文末が連体形で結ばれるルール！</div>
+        </div>
+        <div class="gloss-item">
+          <div class="k">誰の動作？（主語メモ）</div>
+          <div class="m">B: くらもちの皇子 / C: 天人 / D: かぐや姫</div>
+          <div class="tip">古文は主語が省かれるので、会話・敬語の向きで判断しよう。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">📺 竹取物語の参考YouTube動画</div>
+      <div class="ref-list">
+        <a class="ref-link" href="https://www.youtube.com/watch?v=6ZIRZlKzW0s" target="_blank" rel="noopener noreferrer">
+          <span class="yt-badge">YouTube</span>
+          <div>
+            【中1国語】竹取物語 現代語訳・定期テスト解説
+            <span class="ref-meta">岡崎健太のOK塾</span>
+          </div>
+        </a>
+        <a class="ref-link" href="https://www.youtube.com/watch?v=6FzD8exu8qo" target="_blank" rel="noopener noreferrer">
+          <span class="yt-badge">YouTube</span>
+          <div>
+            【中1国語】竹取物語 あらすじ・重要ポイント解説
+            <span class="ref-meta">ゆみねこの教科書</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let voiceEnabled = true;
+    const narrationAudio = new Audio();
+    narrationAudio.preload = 'auto';
+    let audioToken = 0;
+    const voiceBtn = document.getElementById('voiceToggleBtn');
+
+    function stopAllAudio() {
+      audioToken++;
+      narrationAudio.pause();
+      narrationAudio.onended = null;
+      narrationAudio.onerror = null;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function playNarration(path, fallback, onEnd) {
+      stopAllAudio();
+      if (!voiceEnabled) {
+        if (onEnd) onEnd();
+        return;
+      }
+      const token = ++audioToken;
+      let doneCalled = false;
+      const done = () => {
+        if (doneCalled || token !== audioToken) return;
+        doneCalled = true;
+        if (onEnd) onEnd();
+      };
+      narrationAudio.src = path;
+      narrationAudio.onended = done;
+      narrationAudio.onerror = () => {
+        if (token !== audioToken) return;
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(fallback);
+          u.lang = 'ja-JP';
+          u.onend = done;
+          u.onerror = done;
+          window.speechSynthesis.speak(u);
+        } else {
+          done();
+        }
+      };
+      const p = narrationAudio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => { if (token === audioToken) done(); });
+      }
+    }
+
+    voiceBtn.addEventListener('click', () => {
+      voiceEnabled = !voiceEnabled;
+      voiceBtn.classList.toggle('active', voiceEnabled);
+      voiceBtn.setAttribute('aria-pressed', String(voiceEnabled));
+      voiceBtn.textContent = voiceEnabled ? '🔊 音声ON' : '🔇 音声OFF';
+      if (!voiceEnabled) stopAllAudio();
+    });
+
+    const scenes = [
+      {
+        title: '場面1：光る竹とかぐや姫の誕生',
+        img: 'images/taketori_birth.jpg',
+        imgTag: '場面①：光る竹の中に小さなかぐや姫',
+        audio: 'audio/taketori/t0.mp3',
+        kobun: `今は昔、竹取の翁といふものありけり。<br>
+          もと光る竹<span class="hl-kakari">なむ</span>一筋あり<span class="hl-kakari">ける</span>。<br>
+          見れば、筒の中光りたり。それを見れば、三寸ばかりなる人、<span class="hl-word">いとうつくしうて</span>ゐたり。`,
+        modern: `今は昔、竹取の翁という者がいた。<br>
+          <span class="subj-tag">翁が見つける</span> 根元が光る竹がなんと一本あった。<br>
+          中を見ると筒の中が光っている。よく見ると、9cmほどの小さな人が、<strong>とてもかわいらしい様子で</strong>座っていた。`,
+        point: '💡 ポイント：「いとうつくしうて」＝「とてもかわいらしい」。「なむ〜ける」は係り結び（係助詞は「なむ」）！'
+      },
+      {
+        title: '場面2：蓬莱の玉の枝（くらもちの皇子）',
+        img: 'images/taketori_branch.jpg',
+        imgTag: '場面②：くらもちの皇子が持ってきた偽の玉の枝',
+        audio: 'audio/taketori/t1.mp3',
+        kobun: `「<span class="hl-read">銀（しろかね）</span>を根とし、金を茎とし、白き玉を実として立てる木あり。」<br>
+          「この山の名を何とか申す。」と問ひければ…`,
+        modern: `<span class="subj-tag">くらもちの皇子</span> 「根が銀、茎が金、実が白い宝石でできた木がありました。」<br>
+          <span class="subj-tag">くらもちの皇子</span> 「この山の名前を何とおっしゃるのですか。」と（作り話の中で）尋ねたところ…`,
+        point: '💡 ポイント：「銀」の読みは濁点なしの「しろかね」！「この山の名を何とか申す」の主語は「くらもちの皇子」。'
+      },
+      {
+        title: '場面3：かぐや姫の昇天と天の羽衣',
+        img: 'images/taketori_moon.jpg',
+        imgTag: '場面③：満月の夜、天人が羽衣を差し出す',
+        audio: 'audio/taketori/t2.mp3',
+        kobun: `天の羽衣うち着せたてまつり…<br>
+          ふと天の羽衣うち着せたてまつりつれば、翁を<span class="hl-word">いとほし</span>、かなしと思しつることも失せぬ。<br>
+          車に乗りて、百人ばかり具して昇りぬ。`,
+        modern: `<span class="subj-tag">天人</span> 天の羽衣を（かぐや姫に）お着せ申し上げ…<br>
+          さっと羽衣をお着せすると、かぐや姫が翁を<strong>気の毒だ</strong>、愛おしいと思っていた気持ちも消えてしまった。<br>
+          <span class="subj-tag">かぐや姫</span> 車に乗って、100人ほどのお供を連れて月へ昇っていった。`,
+        point: '💡 ポイント：着せたのは「天人」、車に乗ったのは「かぐや姫」！「いとほし」＝「気の毒だ」。'
+      },
+      {
+        title: '場面4：ふじの山とテスト頻出古語',
+        img: 'images/taketori_moon.jpg',
+        imgTag: '場面④：不死の薬を燃やした煙が今も立ち上る',
+        audio: 'audio/taketori/t3.mp3',
+        kobun: `その<span class="hl-read">煙（けふり）</span>、いまだ雲の中へ立ち上ると<span class="hl-kakari">ぞ</span>、言ひ伝へ<span class="hl-kakari">たる</span>。<br>
+          （重要語句：<span class="hl-word">さすがに</span>＝やはり ／ <span class="hl-word">いとほし</span>＝気の毒）`,
+        modern: `不死の薬と手紙を燃やしたその<strong>煙</strong>は、今でも雲の中へと立ち上っていると言い伝えられている。<br>
+          （「不死（ふし）」の薬を燃やしたことから、その山を「ふじの山」と呼ぶようになった。）`,
+        point: '💡 ポイント：「煙」は濁点なしの「けふり」！「ぞ〜たる」は係り結び（係助詞は「ぞ」）。'
+      }
+    ];
+
+    let idx = 0;
+    let isPlaying = false;
+    let timer = null;
+
+    function renderDots() {
+      const wrap = document.getElementById('tDots');
+      wrap.innerHTML = '';
+      scenes.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot' + (i === idx ? ' active' : '');
+        b.textContent = i + 1;
+        b.addEventListener('click', () => {
+          stopAuto();
+          showScene(i, voiceEnabled);
+        });
+        wrap.appendChild(b);
+      });
+    }
+
+    function showScene(i, speak) {
+      idx = i;
+      const s = scenes[i];
+      document.getElementById('tTitle').textContent = s.title;
+      document.getElementById('tBadge').textContent = `SCENE ${i + 1} / ${scenes.length}`;
+      const imgWrap = document.getElementById('imgWrap');
+      imgWrap.classList.remove('zoom');
+      document.getElementById('tImg').src = s.img;
+      document.getElementById('tImgTag').textContent = s.imgTag;
+      requestAnimationFrame(() => imgWrap.classList.add('zoom'));
+      document.getElementById('tKobun').innerHTML = s.kobun;
+      document.getElementById('tModern').innerHTML = s.modern;
+      document.getElementById('tPoint').textContent = s.point;
+      renderDots();
+      if (speak) {
+        playNarration(s.audio, s.point);
+      }
+    }
+
+    function stopAuto() {
+      isPlaying = false;
+      const btn = document.getElementById('tPlayBtn');
+      btn.textContent = '▶ 音声つきで再生';
+      btn.classList.remove('playing');
+      if (timer) clearTimeout(timer);
+      stopAllAudio();
+    }
+
+    function runLoop() {
+      if (!isPlaying) return;
+      showScene(idx, false);
+      const s = scenes[idx];
+      const goNext = () => {
+        if (!isPlaying) return;
+        if (idx < scenes.length - 1) {
+          idx++;
+          runLoop();
+        } else {
+          stopAuto();
+        }
+      };
+      if (voiceEnabled) {
+        playNarration(s.audio, s.point, () => { timer = setTimeout(goNext, 900); });
+      } else {
+        timer = setTimeout(goNext, 6500);
+      }
+    }
+
+    document.getElementById('tPlayBtn').addEventListener('click', () => {
+      if (isPlaying) {
+        stopAuto();
+      } else {
+        if (idx >= scenes.length - 1) idx = 0;
+        isPlaying = true;
+        const btn = document.getElementById('tPlayBtn');
+        btn.textContent = '⏸ 一時停止';
+        btn.classList.add('playing');
+        runLoop();
+      }
+    });
+    document.getElementById('tPrevBtn').addEventListener('click', () => {
+      stopAuto();
+      showScene(Math.max(0, idx - 1), voiceEnabled);
+    });
+    document.getElementById('tNextBtn').addEventListener('click', () => {
+      stopAuto();
+      showScene(Math.min(scenes.length - 1, idx + 1), voiceEnabled);
+    });
+
+    showScene(0, false);
+  </script>
+</body>
+</html>
